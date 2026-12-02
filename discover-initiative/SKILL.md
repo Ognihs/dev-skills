@@ -10,6 +10,7 @@ Turn uncertainty into requirement-ready knowledge. Maintain the current state in
 ## Core Rules
 
 - Facts are the agent's responsibility; product decisions are the user's. Investigate available code, docs, history, data, and tools before asking the user.
+- When effort could change a product choice, check the capability that drives the difference before asking. Point to the relevant code or other direct evidence. Explain what each outcome would require beyond current behavior in plain terms. If a decisive fact cannot be checked yet, say how the answer would change the comparison and keep that fact open after the user chooses.
 - Put a concern in Fog until it can be stated as a precise question. A question may be open even when its answer is unknown.
 - After initial mapping, advance one primary question per invocation. Supporting investigation may serve that question but must not silently open another workstream.
 - Record only findings that affect requirements, scope, risk, dependencies, or the next question. Link evidence instead of copying raw output.
