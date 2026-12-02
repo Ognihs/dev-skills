@@ -33,7 +33,7 @@ All planned feature work requires an approved spec before `feature-dev`. `design
 | New project needing system-level structure before detailed design | `design-arch` | One concise project architecture document |
 | Feature, component, behavior change, or non-trivial refactor with unresolved design decisions | `brainstorming` | A resolved design orchestrated into an approved, code-grounded spec |
 | Resolved design that must be persisted | `to-spec` | A reviewed Draft that becomes authoritative after approval |
-| Approved spec needing staged delivery units, high-rework path alignment, or unbounded cross-step coordination | `to-plan` | One complete local delivery plan: ordered delivery units with intent-level steps |
+| Approved spec needing staged delivery units, high-rework path alignment, or unbounded cross-step coordination | `to-plan` | One complete local plan with ordered units, intent-level steps, and source evidence for the current behavior those steps rely on |
 | Approved spec, optionally with its plan and a selected delivery scope | `feature-dev` | Tested, reviewed implementation with requirement evidence |
 
 ## Supporting Skills

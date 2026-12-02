@@ -15,6 +15,8 @@ Require an approved spec with requirement IDs, repository instructions, and curr
 2. Inspect the repository for work already delivered; plan only what remains.
 3. Stop and report when the spec contains a spec-level ambiguity or missing fixed decision, or when completing the delivery design would require adding or changing a spec-level decision.
 4. When a path or symbol the spec cites is missing, investigate first: renames, moves, and equivalent replacements are verified and used as current anchors; stop only when a substantive assumption the spec makes about the current implementation has actually failed.
+5. When a change location, reuse choice, or dependency relies on existing behavior, trace the target scenario from its entry point through the code or configuration that selects that behavior. Before changing a shared component, check which other consumers the change would affect. For example, a validator can still exist after the target entry point has switched to another one.
+6. If the spec requires a connection that the current flow lacks, assign the work to establish it to a step. When the spec fixes only the behavior, leave local reuse choices to the executor unless another step or module needs a specific contract.
 
 ## Plan Structure
 
@@ -67,7 +69,7 @@ Before completion check and repair:
 - [ ] Every approved requirement is fully covered by the ordered units or explicitly verified as already satisfied; partial mappings distinguish delivered, already satisfied, and remaining portions.
 - [ ] Every unit defines its delivery boundary, reserved work, acceptance criteria, and verification; every step has requirement coverage, usable anchors, verification, and a verifiable completion criterion.
 - [ ] Step boundaries reduce simultaneous reasoning where practical, with clear prerequisite contracts; coupled invariants remain intact. A fresh executor can locate and verify the increment without rediscovering its coordination, while still owning local implementation design.
-- [ ] Dependencies are genuine, contract-bearing, and ordered; existing anchors are verified and new artifacts or verification entry points are marked new.
+- [ ] Recheck each claim about current behavior that determines a change location, reuse scope, or dependency. Do the cited anchors show that relationship for the target scenario? For a planned dependency, identify the step that supplies the contract before another step relies on it. Mark new artifacts and verification entry points.
 - [ ] Verification proves critical connections and the selected stable states, with remaining overall delivery checks assigned to the final unit.
 - [ ] The plan contradicts nothing in the spec, adds no spec-level decisions, and repeats no design rationale; a fresh executor can use it without discussion history.
 

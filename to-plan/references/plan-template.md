@@ -38,7 +38,7 @@ Fixed module-level decisions:
 - <implementation contract later units must rely on; specify an interface when necessary>
 
 Anchors:
-- Concrete: `<verified existing file, module, public interface, or test seam>`
+- Concrete: `<existing source or test anchor>` — <where a planning decision depends on a current relationship, cite the call site, binding, or other source that shows it for this scenario>
 - Logical: <contract or state an earlier unit will establish>
 - New: <new artifact's responsibility; specify a path or name only when it is a useful execution constraint>
 
