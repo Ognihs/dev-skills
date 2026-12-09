@@ -31,14 +31,14 @@ Apply this gate in any phase, including intake, for ambiguity, plan drift or con
 
 Ask only questions that materially affect faithful delivery. Group related questions when they share the same decision context.
 
-## Required Subagent Delegation
+## Delegated Work
 
-Apply these rules to all discovery and review passes, delegating when available and permitted:
+Explore directly by default (Phase 2). Delegate independent review when available and permitted (Phase 4). For delegated work:
 
-- Start each discovery or initial review task in a fresh context when supported, without inheriting the conversation or accumulated task history. If isolation is unavailable, report that limitation and keep the supplied context bounded. Require read-only work and no further delegation.
+- Start each delegated exploration or initial review in a fresh context when supported, without inheriting conversation history. If isolation is unavailable, report that limitation and keep the supplied context bounded. Require read-only work and no further delegation.
 - Supply the dispatch contract below using artifact paths or exact source text. Keep complete authoritative inputs accessible, carry relevant fixed constraints faithfully, and provide only the context needed for the assignment. Follow-up reviews may reuse their original reviewer with the bounded repair context.
 - When splitting work, start independent tasks in each permitted batch before waiting, respecting host capacity and project limits, including background restrictions. Coverage must not shrink with task count; never invent tasks to fill capacity.
-- Synthesize results and verify important claims. For a failed or incomplete delegated task, default to at most one retry or reassignment in total. If delegation is unavailable, prohibited, or still incomplete afterward, record why and cover the missing roles yourself. Label this self-review.
+- Synthesize results and verify important claims. For a failed or incomplete delegated task, default to at most one retry or reassignment in total, then cover the gap directly. If independent review is unavailable, prohibited, or incomplete, record why and label the part you cover as self-review.
 
 ```text
 Task: goal, delivery boundary, and exclusions
@@ -58,13 +58,13 @@ Role and return: complete role reference, assigned questions or perspectives, re
 
 1. Apply the Entry Contract against repository instructions, the project architecture document if present, and current state; retain the delivery boundary and fixed decisions. Identify an explicit spec/architecture difference before treating it as a blocker.
 2. Record the starting commit, working-tree status and patch, plus content baselines for overlapping pre-existing changed or untracked files, so later review can isolate the implementation diff without attributing or overwriting user work.
-3. Track acceptance and progress in the host's built-in task or todo system without merging groups: **spec acceptance coverage** — every in-scope acceptance criterion and mandatory delivery obligation not already covered by those criteria (required migrations, rollout artifacts), limited to the criteria the selected scope touches while retaining awareness of the full spec boundary; and, when a plan is supplied, **plan steps** — only the steps inside the selected delivery units. Units and requirements reserved for later delivery are out of scope and must never appear as pending work. Record each test seam once; every completion carries verification evidence, an `alternative verification` rationale where used, and blockers carry reasons. Progress messages report changes and blockers rather than reprinting the lists.
+3. Keep **spec acceptance coverage** for each in-scope criterion and other mandatory obligation (such as a migration). With a plan, track steps in the selected units separately. Do not list reserved work as pending. Record each test seam and each run's result once; link completed items to their evidence, with an `alternative verification` rationale where needed. State why blocked items remain open. Report changes and blockers, not the lists.
 
 ## Phase 2: Implementation Discovery
 
-Read [`references/code-explorer.md`](references/code-explorer.md); when the selected scope adds or modifies user-facing UI, also read and apply [`references/ui-delivery.md`](references/ui-delivery.md) across discovery, implementation, verification, and review. Default to one exploration task. Split only when distinct questions can be investigated independently, with no overlapping scope.
+Verify entry points, affected callers, and tests in current code. Use supplied anchors first. Follow a single call chain yourself. Delegate only an unresolved question needing substantial separate investigation, such as whether a legacy consumer still requires the old format. Load [`references/code-explorer.md`](references/code-explorer.md) only for that assignment. Keep assignments disjoint.
 
-Establish the selected scope's critical execution flows, integration boundaries, state behavior, public test seams, and operational concerns. Reuse plan anchors, prerequisite contracts, and verification guidance when supplied, checking them against current code; investigate unresolved or changed areas rather than rediscovering confirmed context. Use similar implementations as evidence.
+Establish the critical flows, contracts, state changes, public test seams, and operational concerns within scope. When changing user-facing UI, apply [`references/ui-delivery.md`](references/ui-delivery.md) across discovery, implementation, verification, and review, whether or not exploration is delegated.
 
 After exploration:
 
@@ -76,12 +76,12 @@ After exploration:
    - **Behavior cannot be observed automatically within scope and fixed design:** cite repository evidence showing why no correct automated observer can be added, and select the strongest practical check.
    - **Declarative, generated, or non-executable artifact:** identify the deterministic validator, build, or dry run that verifies the criterion. Artifact type alone does not waive feasible tests of executable behavior.
 
-Record the chosen check and qualifying rationale. Complete overall discovery after critical connections and test seams across all selected areas, including fallback passes, are synthesized and verified. Refine local context before each increment without repeating full-scope exploration unless new evidence requires it.
+Record the chosen check and any required alternative-verification rationale. Proceed once critical connections and test seams are verified for the selected scope; revisit only what new evidence calls into question.
 
 ## Phase 3: Implementation
 
 1. Re-read files before editing and preserve unrelated user changes. With a plan, follow its ordered steps within the selected units, using the current step's coverage, anchors, prerequisite contracts, and completion criterion as the working boundary; complete each step's test-and-implementation cycles before advancing. Without a plan, work in logical, verifiable increments. Include required configuration, migrations, generated artifacts, and documentation. If implementation changes a material architecture claim, reconcile the same architecture document with the code and approved spec; record any unauthorized code divergence.
-2. Before writing each test, identify the concrete erroneous production change it should catch. For each TDD behavior, write and run one focused test at the planned seam; confirm RED reflects missing behavior rather than test or unrelated failure; implement minimal GREEN; rerun it; then improve local names, duplication, or structure while green before starting the next behavior.
+2. Write tests first for one observable rule. At the same public seam, run related examples together (for a limit of 10, test 9, 10, and 11). Each case must catch a specific error. Confirm which assertions fail for the intended missing behavior (RED), not a setup error. Split the group if failures mask one another or cases test different rules. Make the smallest change that satisfies the rule and rerun the group (GREEN). Refactor only if needed and rerun affected tests afterward.
 3. If a new test is immediately green, prove it is sensitive to the intended behavior. If existing behavior satisfies the criterion, mark `already satisfied`, retain GREEN and code evidence, and avoid unnecessary production changes; never manufacture RED or claim TDD.
 4. Keep tests on observable behavior and mock only unavoidable external boundaries. Test the effects of constants, configuration, and adapters rather than source text or mock presence alone; test application contracts rather than unchanged framework mechanics. Derive expected values from an independent source of truth, such as the approved spec, a worked business example, or a known-correct result; never compute them by repeating the production algorithm or calling the code under test. For `alternative verification`, run the recorded strongest check and retain its rationale and result; never use it to bypass feasible behavioral testing.
 5. Before advancing, run the current increment's targeted validation; for a plan step, satisfy its verification and completion criterion with evidence. Existing regression checks alone do not establish new behavior; for user-facing UI, automated unit or DOM checks alone do not establish rendered usability — run the rendered verification in `ui-delivery.md` when browser inspection is available, or record its disposition under the Evidence Rules. Reuse valid results rather than repeating all checks at every step, then perform required unit and overall checks.
@@ -115,7 +115,7 @@ The Clarification Gate also applies to repairs and material trade-offs. Budget e
 
 When staging or preparing a commit, explicitly exclude local plan artifacts (`docs/plans/` or the project-defined planning location) unless the user or project policy requires committing them. When executing selected delivery units rather than the full plan, completion means the selected scope is complete and verified; requirements or units reserved for later delivery remain out of scope and must not be reported as incomplete current work or as completed spec coverage.
 
-Report concisely, referencing the existing coverage record rather than repeating it. Retain criterion-level RED/GREEN, `already satisfied` evidence, and alternative-verification rationale in the tracking records:
+Summarize the coverage record; do not copy it. For each tested criterion, link to its case and observed result, not a sibling case's RED. Include:
 
 - selected scope, delivered behavior, coverage summary, and any unmet criteria;
 - key files changed, validation actually run, review coverage (including self-review fallback), findings fixed or deferred, rounds used, and unresolved blockers with the recommended next step;
@@ -134,4 +134,4 @@ After an interruption, resumed session, context reduction, or handoff:
 
 1. **Check inputs and ownership.** Re-read approved inputs, repository instructions, and relevant files. Compare the current commit, working tree, and diff with recorded baselines and user changes. Ask if overlapping change ownership cannot be established safely.
 2. **Restore evidenced state.** Recover criterion status and finding dispositions from code, tests, validation output, and review results; summaries are leads, not proof. Preserve rounds already used. Mark missing or contradictory evidence incomplete; never invent historical RED or reset the budget.
-3. **Continue unfinished work.** Recheck decisions affected by changed inputs and apply the Clarification Gate as needed. Restore missing exploration or review through the delegation fallback; repeat only affected review perspectives and missing or stale validation. Resume at the earliest incomplete phase, retaining the environment-retry condition.
+3. **Continue unfinished work.** Recheck decisions affected by changed inputs and apply the Clarification Gate as needed. Resolve missing discovery evidence as in Phase 2; restore missing review as in Phase 4. Repeat only affected review perspectives and missing or stale validation. Resume at the earliest incomplete phase, retaining the environment-retry condition.

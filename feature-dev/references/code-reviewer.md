@@ -10,7 +10,7 @@ For a follow-up review, inspect only the original finding, the repair-only diff 
 
 Must-fix candidates require concrete code or contract evidence and practical delivery impact: either an implementation-introduced defect that breaks essential behavior or creates serious risk, with its triggering condition; or an unmet in-scope acceptance criterion or mandatory delivery contract, including missing behavior, migrations, or required verification. Unrelated historical issues are excluded. A severity label alone does not establish a blocker. The parent decides disposition and the repair budget; do not demand another full review or unrelated cleanup.
 
-Use the approved delivery boundary, acceptance criteria, coverage map, repository rules, and relevant verification evidence only as needed for the assigned perspective. Review recorded RED/GREEN, already-satisfied, or alternative-verification evidence without assuming that a currently passing test proves a prior RED state.
+Check the coverage map against the approved scope, repository rules, and verification evidence. Accept a shared run when each criterion maps to its case and result. Neither a sibling failure nor a current pass proves prior RED. Check already-satisfied or alternative-verification evidence where applicable.
 
 When test quality is in scope, identify the concrete error each relevant test protects against. Check whether wrong branches, arguments, or omitted required effects would escape the assertions; distinguish tests of real application behavior from source-text checks, mock-presence checks, and unchanged framework mechanics.
 

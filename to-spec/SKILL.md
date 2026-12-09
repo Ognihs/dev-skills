@@ -15,7 +15,7 @@ Treat the resolved design as input. Own document structure, review, and status c
 - Assign stable spec requirement IDs (`S1`, `S2`, ...). Downstream plans and development must reference these IDs. Preserve existing IDs when updating.
 - Include only verified existing paths and symbols. Do not predict future file layouts or include code snippets.
 - Record meaningful alternatives and trade-offs; do not invent alternatives to satisfy a quota.
-- Mark irrelevant sections `N/A`.
+- Omit sections that add no decision or acceptance information. Keep applicable constraints even for a small change.
 - Use `Draft` until the user explicitly approves the exact reviewed semantic content; then set `Approved`. That status-only change does not require another approval.
 - Do not treat edit authorization, completed review, or approval of an earlier semantic revision as approval of changed semantic content.
 - Revalidate an existing Approved spec against a trustworthy approved baseline from the current session or version history. If no baseline is available, do not assert that approval remains valid; require explicit approval of the reviewed current content before downstream handoff.
@@ -27,60 +27,28 @@ Treat the resolved design as input. Own document structure, review, and status c
 
 ## Template
 
+Start with this core. For a local change it can be the whole spec. Add detail where a developer would otherwise have to guess; the review, approval, and handoff rules do not change with document length.
+
 ```markdown
 # Spec: <title>
 
 - Status: Draft | Approved
-- Supersedes: `<spec path or N/A>`
-- Direct request: <Concise summary of the intended change>
+- Supersedes: <prior spec path; omit unless replacing a spec>
+- Direct request: <what should change>
 
 ## Context & Change Boundary
 
-<Current behavior and constraints, the concrete problem, the in-scope change, and behavior or areas that must remain unchanged.>
-
-## Goals and Non-Goals
-
-### Goals
-
-- <Functional or non-functional outcome>
-
-### Non-Goals
-
-- <Explicit exclusion>
+<What happens now, what must stay unchanged, and any fixed design decision or verified code anchor needed to make the change.>
 
 ## Requirements & Acceptance Criteria
 
 ### S1: <Observable Requirement>
 
-- Expected behavior: <observable outcome>
-- Boundary and error behavior: <important cases>
-- Acceptance criteria:
-  - <Observable completion condition>
-
-## High-Level Design
-
-<Architecture, components, data flow, and interaction flow; for user-facing UI, include route/shell placement, navigation path, and information/action hierarchy. Add a diagram only when it materially improves understanding.>
-
-## Detailed Design
-
-<Relevant interfaces, data model, core logic, UI state ownership and view-state matrix when user-facing, dependencies, compatibility, migration, and rollout decisions.>
-
-## Trade-offs & Alternatives
-
-<Chosen approach, meaningful alternatives, rationale, and accepted drawbacks.>
-
-## Testing Strategy
-
-<Unit, integration, regression, performance, and acceptance verification.>
-
-## Cross-Cutting Concerns
-
-<Security, performance, scalability, observability, and operational risks.>
-
-## Related Files
-
-- `<verified relative path>` / `<symbol>` — <relevance>
+- Expected behavior: <observable outcome, including applicable boundary and error cases>
+- Acceptance: <what must be observed and how to verify it>
 ```
+
+For a broader design, expand the relevant sections or add named ones for interfaces and data flow, UI interaction and states, compatibility and migration, rollout, operational risks, testing, or consequential trade-offs. Include verified related files where they explain a decision. State each fact once; a short spec is sufficient only when it is self-contained.
 
 ## Final Review
 
