@@ -33,7 +33,7 @@ Ask only questions that materially affect faithful delivery. Group related quest
 
 ## Delegated Work
 
-Explore directly by default (Phase 2). Delegate independent review when available and permitted (Phase 4). For delegated work:
+Explore directly by default (Phase 2). Follow the independent review requirement in Phase 4. For delegated work:
 
 - Start each delegated exploration or initial review in a fresh context when supported, without inheriting conversation history. If isolation is unavailable, report that limitation and keep the supplied context bounded. Require read-only work and no further delegation.
 - Supply the dispatch contract below using artifact paths or exact source text. Keep complete authoritative inputs accessible, carry relevant fixed constraints faithfully, and provide only the context needed for the assignment. Follow-up reviews may reuse their original reviewer with the bounded repair context.
@@ -64,7 +64,7 @@ Role and return: complete role reference, assigned questions or perspectives, re
 
 Verify entry points, affected callers, and tests in current code. Use supplied anchors first. Trace the main call chain yourself, then check any other paths affected by the change. Check key implementation or compatibility assumptions against the caller, branch, or configuration most likely to disprove them, using a runtime check only if the source evidence is inconclusive. Delegate only an unresolved question needing substantial separate investigation, such as whether a legacy consumer still requires the old format. Load [`references/code-explorer.md`](references/code-explorer.md) only for that assignment. Keep assignments disjoint.
 
-Establish the critical flows, contracts, state changes, public test seams, and operational concerns within scope. When changing user-facing UI, apply [`references/ui-delivery.md`](references/ui-delivery.md) across discovery, implementation, verification, and review, whether or not exploration is delegated.
+Establish the critical flows, contracts, state changes, public test seams, and operational concerns within scope. Before changing user-facing UI, read [`references/ui-delivery.md`](references/ui-delivery.md) and apply it through review. Identify a comparable control on an adjacent screen and record the pattern to reuse. If none exists, record that and check against the project's established UI rules. Do not use neighboring UI to override the approved spec.
 
 After exploration:
 
@@ -81,10 +81,10 @@ Record the chosen check and any required alternative-verification rationale. Pro
 ## Phase 3: Implementation
 
 1. Re-read files before editing and preserve unrelated user changes. With a plan, follow its ordered steps within the selected units, using the current step's coverage, anchors, prerequisite contracts, and completion criterion as the working boundary; complete each step's test-and-implementation cycles before advancing. Without a plan, work in logical, verifiable increments. Include required configuration, migrations, generated artifacts, and documentation. If implementation changes a material architecture claim, reconcile the same architecture document with the code and approved spec; record any unauthorized code divergence.
-2. Write tests first for one observable rule. At the same public seam, run related examples together (for a limit of 10, test 9, 10, and 11). Each case must catch a specific error. Confirm which assertions fail for the intended missing behavior (RED), not a setup error. Split the group if failures mask one another or cases test different rules. Make the smallest change that satisfies the rule and rerun the group (GREEN). Refactor only if needed and rerun affected tests afterward.
-3. If a new test is immediately green, prove it is sensitive to the intended behavior. If existing behavior satisfies the criterion, mark `already satisfied`, retain GREEN and code evidence, and avoid unnecessary production changes; never manufacture RED or claim TDD.
+2. Write tests first for one observable rule. At the same public seam, run related examples together (for a limit of 10, test 9, 10, and 11). Each case must catch a specific error. Run the new tests and record which cases fail because the target behavior is missing or incorrect (RED), not because of setup. Split the group if failures mask one another or cases test different rules. For behavior that requires TDD, do not implement the rule until you observe its intended RED. Then make the smallest change that satisfies the rule and rerun the group (GREEN). Testing the baseline after implementation cannot establish test-first RED. Refactor only if needed and rerun affected tests afterward.
+3. If a new test is immediately green, check the current behavior and prove the test is sensitive to the intended rule. If the target behavior is missing, fix the test and rerun it before implementing. Use `already satisfied` only if GREEN and code evidence show the criterion was met before this delivery changed the behavior. Do not count behavior implemented in this delivery as already satisfied. Avoid unnecessary production changes; never manufacture RED or claim TDD.
 4. Keep tests on observable behavior and mock only unavoidable external boundaries. Test the effects of constants, configuration, and adapters rather than source text or mock presence alone; test application contracts rather than unchanged framework mechanics. Derive expected values from an independent source of truth, such as the approved spec, a worked business example, or a known-correct result; never compute them by repeating the production algorithm or calling the code under test. For `alternative verification`, run the recorded strongest check and retain its rationale and result; never use it to bypass feasible behavioral testing.
-5. Before advancing, run the current increment's targeted validation; for a plan step, satisfy its verification and completion criterion with evidence. Existing regression checks alone do not establish new behavior; for user-facing UI, automated unit or DOM checks alone do not establish rendered usability — run the rendered verification in `ui-delivery.md` when browser inspection is available, or record its disposition under the Evidence Rules. Reuse valid results rather than repeating all checks at every step, then perform required unit and overall checks.
+5. Before advancing, run the current increment's targeted validation; for a plan step, satisfy its verification and completion criterion with evidence. Existing regression checks alone do not establish new behavior; for user-facing UI, automated unit or DOM checks alone do not establish rendered usability — run the rendered verification in `ui-delivery.md`, including comparison with the selected control or established UI rules in the affected states. Record what you checked or why browser inspection could not run; apply the Evidence Rules. Reuse valid results rather than repeating all checks at every step, then perform required unit and overall checks.
 
 Before closing an increment with automated tests, mentally check relevant wrong branches, wrong arguments, and missing required state changes or side effects. Strengthen tests when a realistic in-scope error would escape them; this check does not require mutation-testing infrastructure or tests for every private method.
 
@@ -92,17 +92,17 @@ Distinguish patch failures from pre-existing or environment failures and fix in-
 
 ## Phase 4: Independent Review
 
-Read [`references/code-reviewer.md`](references/code-reviewer.md). Default to one reviewer covering all three perspectives below. Split perspectives across reviewers only when they require substantially different code or evidence and can be reviewed with little shared context. Assign each perspective to exactly one reviewer and record assignments.
+Read [`references/code-reviewer.md`](references/code-reviewer.md). When delegation is available and permitted, you must dispatch an independent, read-only reviewer who did not implement the change. Default to one reviewer covering all three perspectives below. Split perspectives across reviewers only when they require substantially different code or evidence and can be reviewed with little shared context. Assign each perspective to exactly one reviewer and record assignments.
 
 - **Implementation quality:** complexity, material duplication, readability, cohesion, and responsibility boundaries; exclude correctness, coverage, and compliance.
 - **Behavioral correctness and risk:** regressions, acceptance edge cases, errors, user-facing interaction and state completeness when UI is in scope, concurrency, security, performance, and compatibility; exclude subjective style, structure, documentation, and process unless they cause a concrete defect, usability regression, or critical risk.
 - **Delivery compliance and integration:** approved scope and requirement coverage, repository rules, architecture and interface contracts, verification evidence, configuration, migrations, documentation, and rollout; exclude general code quality and speculative defects.
 
-For initial review, give each reviewer its assigned perspectives, delivery boundary and acceptance criteria, the acceptance and plan-step tracking, and implementation-only diff from the recorded baselines.
+For initial review, give each reviewer its assigned perspectives, delivery boundary and acceptance criteria, the acceptance and plan-step tracking, and implementation-only diff from the recorded baselines. Dispatch is not completion. Wait for review results. A partial result counts only for the scope and perspectives actually reviewed. Self-review an uncovered scope only if delegation is unavailable or prohibited, or the attempt and any retry under Delegated Work failed to cover it. Report `Review: self-review (reason)` in the delivery language and state what was not independently reviewed. If the user, spec, or repository requires independent review, any such gap blocks completion.
 
 Default budget: **one complete initial review, then at most two repair rounds**, regardless of reviewer count.
 
-1. **Adjudicate.** After all assigned review scopes are complete, consolidate duplicates and apply the reference's must-fix criteria. Track findings as must-fix, resolved, deferred, or rejected with brief reasons. An unresolved or unverifiable must-fix still blocks completion; deferring it does not remove that obligation.
+1. **Adjudicate.** After review results or completed, documented self-review cover every assigned scope and perspective, consolidate duplicates and apply the reference's must-fix criteria. Track findings as must-fix, resolved, deferred, or rejected with brief reasons. An unresolved or unverifiable must-fix still blocks completion; deferring it does not remove that obligation.
 2. **Repair.** Before changing a confirmed batch, preserve the reviewed state sufficiently to reconstruct the repair-only diff, including relevant uncommitted or untracked content. Count a round when repair work begins. Make minimal corrections following the Phase 3 implementation workflow and Evidence Rules, then run focused checks for the correction and its direct regression risks; omit incidental cleanup.
 3. **Handle failure.** Failed required post-correction checks or unresolved/reappearing must-fix findings end the current repair round. Reassess the cause before using a remaining round; no additional approval is needed solely because a round failed. Do not hide repeated repairs inside one round. Expected TDD RED is not a failed correction; supplementary checks and environment blockers follow the Evidence Rules.
 4. **Verify repairs.** After validation passes, review material repairs using the reference's templates and only affected perspectives. Reuse the original owner or a replacement.
@@ -115,17 +115,17 @@ The Clarification Gate also applies to repairs and material trade-offs. Budget e
 
 When staging or preparing a commit, explicitly exclude local plan artifacts (`docs/plans/` or the project-defined planning location) unless the user or project policy requires committing them. When executing selected delivery units rather than the full plan, completion means the selected scope is complete and verified; requirements or units reserved for later delivery remain out of scope and must not be reported as incomplete current work or as completed spec coverage.
 
-Summarize the coverage record; do not copy it. For each tested criterion, link to its case and observed result, not a sibling case's RED. Include:
+Summarize the coverage record by in-scope requirement ID. Map each acceptance criterion to its evidence and observed result, or mark it unverified and say why. For a tested criterion, reference its own case and result, not a sibling case's RED. Reference shared runs once. Report unmet mandatory delivery obligations separately if they have no requirement ID. Include:
 
-- selected scope, delivered behavior, coverage summary, and any unmet criteria;
+- selected scope and delivered behavior;
 - key files changed, validation actually run, review coverage (including self-review fallback), findings fixed or deferred, rounds used, and unresolved blockers with the recommended next step;
 - deviations, limitations, rollout steps, and pre-existing failures.
 
 Complete only when all checks below hold; otherwise report the exact remaining work:
 
 - [ ] Every in-scope acceptance criterion and mandatory delivery obligation is satisfied with evidence.
-- [ ] Required verification passed; supplementary checks have results or reasoned dispositions.
-- [ ] Required review results are synthesized and no must-fix remains.
+- [ ] Required verification passed, with observed pre-implementation RED for TDD-required behavior. Supplementary checks have results or reasoned dispositions.
+- [ ] Review coverage meets Phase 4, its results are synthesized, and no must-fix remains.
 - [ ] Changes remain within the approved scope and fixed decisions, and unrelated user work is preserved.
 
 ## Resume After Interruption
