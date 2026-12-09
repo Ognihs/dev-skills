@@ -62,7 +62,7 @@ Role and return: complete role reference, assigned questions or perspectives, re
 
 ## Phase 2: Implementation Discovery
 
-Verify entry points, affected callers, and tests in current code. Use supplied anchors first. Follow a single call chain yourself. Delegate only an unresolved question needing substantial separate investigation, such as whether a legacy consumer still requires the old format. Load [`references/code-explorer.md`](references/code-explorer.md) only for that assignment. Keep assignments disjoint.
+Verify entry points, affected callers, and tests in current code. Use supplied anchors first. Trace the main call chain yourself, then check any other paths affected by the change. Check key implementation or compatibility assumptions against the caller, branch, or configuration most likely to disprove them, using a runtime check only if the source evidence is inconclusive. Delegate only an unresolved question needing substantial separate investigation, such as whether a legacy consumer still requires the old format. Load [`references/code-explorer.md`](references/code-explorer.md) only for that assignment. Keep assignments disjoint.
 
 Establish the critical flows, contracts, state changes, public test seams, and operational concerns within scope. When changing user-facing UI, apply [`references/ui-delivery.md`](references/ui-delivery.md) across discovery, implementation, verification, and review, whether or not exploration is delegated.
 
