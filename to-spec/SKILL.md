@@ -28,7 +28,7 @@ Treat the resolved design as input. Own document structure, review, and status c
 
 ## Template
 
-Default to the short form for a local change that reuses existing contracts and triggers none of the expansions below. Both forms use the three core sections below. A targeted replacement of an old rule does not by itself require the expanded form.
+Organize one spec for reading in layers: review the direction first, then find the binding decisions, then locate the acceptance checks and code entry points. Use the short form by default for a local change that reuses existing contracts. Use the expanded form when the spec changes a material cross-module or external contract, permission boundary, non-trivial state flow, data or release compatibility, or requires a combined acceptance scenario. Merely replacing a local rule does not require the expanded form.
 
 ```markdown
 # Spec: <title>
@@ -38,28 +38,26 @@ Default to the short form for a local change that reuses existing contracts and 
 - Supersedes: <prior spec link and exact mapping of replaced requirements and acceptance checks; omit when none>
 
 ## Context & Change Boundary
-<Current behavior, what changes, and what must stay unchanged.>
+<Current behavior, the chosen direction for a local change, and what must stay unchanged.>
 
 ## Requirements & Acceptance Criteria
 
-### S1: <Observable Requirement>
-- Expected behavior: <normal behavior and applicable boundary and error outcomes>
-- Acceptance: <starting state, action or trigger, and observable result>
+### S1: <observable behavior, not just a component name>
+- Expected outcome: <what the user, caller, or system can observe>
+- Boundary and error behavior: <important cases and outcomes; omit when none apply>
+- Acceptance: <starting state, action or trigger, and observable completion condition>
 
 ## Code Entry Points
 - `<verified path>` / `<existing symbol>`: <what triggers this entry; say if no entry exists yet>
 ```
 
-Cover each consequential branch in acceptance, including failure, cancellation, or timeout when they have distinct results. Name any environment needed to observe the result. State shared test conditions once and make their scope explicit; keep outcomes under their requirement IDs.
+For the expanded form, keep those three sections and insert the following in this order:
 
-For the expanded form, insert the relevant sections before `Code Entry Points`:
+1. **Design Overview**, before requirements. Summarize the chosen approach, the main flow and responsibility boundaries, and any trade-off a reader needs to judge the direction. Use a short narrative, table, or diagram, whichever shows the design most clearly. Refer to the binding rules by ID or section; the overview must not introduce rules found nowhere else.
+2. **Key design decisions**, after requirements, under headings named for the actual decisions. Check the relevant user flow, ownership and external contracts, data and access, state and recovery, compatibility and rollout, and performance or operational constraints. Expand only what constrains implementation or release and needs more than a local requirement. For a storage change, state the data rules and treatment of existing data; for a migration, also state failure, compatibility, and rollback behavior where applicable. Put risks and meaningful trade-offs beside the decisions they affect.
+3. **End-to-End Acceptance**, before code entry points, only when checking individual requirements does not prove their interaction. Describe the full scenario and reference the affected requirement IDs. Do not copy the individual checks.
 
-- **Design & Responsibilities:** When a change defines or alters a cross-module contract, permission boundary, or external interface, state who decides and how data or requests move.
-- **States & Failure Recovery:** When handoffs, concurrent operations, lost connections, or uncertain results affect behavior, state what is allowed in each relevant state and how normal operation resumes.
-- **Compatibility, Migration & Rollout:** When existing data, supported versions, or rollout order are affected, state the applicable commitments. This section does not replace `Supersedes`.
-- **Trade-offs & Alternatives:** When a meaningful choice affects implementation or maintenance, state the alternative, why it was not chosen, and the accepted drawback.
-
-Keep each binding rule in one place and refer to it by ID when needed. Do not add empty sections or copy delivery steps into the spec. The review, approval, and handoff rules do not change with document length.
+For both forms, cover distinct consequential branches such as failure, cancellation, and timeout. State a required verification environment once and make its scope explicit. Keep each binding rule in one place; link to it rather than restating it in the overview, other sections, or a separate test list. Record decisions and required outcomes, not implementation steps. Do not add empty sections or change the review, approval, or handoff rules.
 
 ## Final Review
 
