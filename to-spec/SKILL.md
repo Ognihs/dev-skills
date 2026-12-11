@@ -13,7 +13,8 @@ Treat the resolved design as input. Own document structure, review, and status c
 
 - Make the spec self-contained. PRDs and requirement documents are optional inputs, not required reading for implementation.
 - Assign stable spec requirement IDs (`S1`, `S2`, ...). Downstream plans and development must reference these IDs. Preserve existing IDs when updating.
-- Include only verified existing paths and symbols. Do not predict future file layouts or include code snippets.
+- Use `Code Entry Points` to list verified existing paths and symbols that the changed behavior actually reaches. Say what triggers each entry. Add an affected caller or an existing test entry only when it helps trace the change or verify it. If no entry exists yet, say so. Do not predict future file layouts, list every affected file, or include code snippets.
+- When replacing any part of a prior spec, use `Supersedes` in both forms. Link the prior spec, identify each replaced requirement and acceptance check, and map each one to its new item or explicit removal. Use the old ID when available; otherwise use the section and identifiable text. Say when no corresponding old check exists. Unlisted behavior and checks remain in force.
 - Record meaningful alternatives and trade-offs; do not invent alternatives to satisfy a quota.
 - Omit sections that add no decision or acceptance information. Keep applicable constraints even for a small change.
 - Use `Draft` until the user explicitly approves the exact reviewed semantic content; then set `Approved`. That status-only change does not require another approval.
@@ -27,28 +28,38 @@ Treat the resolved design as input. Own document structure, review, and status c
 
 ## Template
 
-Start with this core. For a local change it can be the whole spec. Add detail where a developer would otherwise have to guess; the review, approval, and handoff rules do not change with document length.
+Default to the short form for a local change that reuses existing contracts and triggers none of the expansions below. Both forms use the three core sections below. A targeted replacement of an old rule does not by itself require the expanded form.
 
 ```markdown
 # Spec: <title>
 
 - Status: Draft | Approved
-- Supersedes: <prior spec path; omit unless replacing a spec>
 - Direct request: <what should change>
+- Supersedes: <prior spec link and exact mapping of replaced requirements and acceptance checks; omit when none>
 
 ## Context & Change Boundary
-
-<What happens now, what must stay unchanged, and any fixed design decision or verified code anchor needed to make the change.>
+<Current behavior, what changes, and what must stay unchanged.>
 
 ## Requirements & Acceptance Criteria
 
 ### S1: <Observable Requirement>
+- Expected behavior: <normal behavior and applicable boundary and error outcomes>
+- Acceptance: <starting state, action or trigger, and observable result>
 
-- Expected behavior: <observable outcome, including applicable boundary and error cases>
-- Acceptance: <what must be observed and how to verify it>
+## Code Entry Points
+- `<verified path>` / `<existing symbol>`: <what triggers this entry; say if no entry exists yet>
 ```
 
-For a broader design, expand the relevant sections or add named ones for interfaces and data flow, UI interaction and states, compatibility and migration, rollout, operational risks, testing, or consequential trade-offs. Include verified related files where they explain a decision. State each fact once; a short spec is sufficient only when it is self-contained.
+Cover each consequential branch in acceptance, including failure, cancellation, or timeout when they have distinct results. Name any environment needed to observe the result. State shared test conditions once and make their scope explicit; keep outcomes under their requirement IDs.
+
+For the expanded form, insert the relevant sections before `Code Entry Points`:
+
+- **Design & Responsibilities:** When a change defines or alters a cross-module contract, permission boundary, or external interface, state who decides and how data or requests move.
+- **States & Failure Recovery:** When handoffs, concurrent operations, lost connections, or uncertain results affect behavior, state what is allowed in each relevant state and how normal operation resumes.
+- **Compatibility, Migration & Rollout:** When existing data, supported versions, or rollout order are affected, state the applicable commitments. This section does not replace `Supersedes`.
+- **Trade-offs & Alternatives:** When a meaningful choice affects implementation or maintenance, state the alternative, why it was not chosen, and the accepted drawback.
+
+Keep each binding rule in one place and refer to it by ID when needed. Do not add empty sections or copy delivery steps into the spec. The review, approval, and handoff rules do not change with document length.
 
 ## Final Review
 

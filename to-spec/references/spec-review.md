@@ -29,7 +29,9 @@ If delegation or context isolation is unavailable, prohibited, or incomplete, re
 - **Semantic ambiguity:** The same wording does not allow two reasonable implementers to reach different spec-level semantics or fixed design — covering observable behavior, stable contracts, data semantics, responsibility boundaries, and migration/compatibility policy.
 - **User-facing UI contract:** When user-facing UI is in scope, every UX mechanic applicable to the changed surface — route/shell integration, entry/exit/cancel navigation, container and shared-component alignment with existing screens or agreed UI baseline, primary action and option hierarchy, URL versus local state ownership, realistic content bounds, and loading/empty/pending/error/permission/destructive states — is fixed concretely enough that implementation will not improvise user experience, without demanding boilerplate for absent mechanics.
 - **Dependency completeness:** Behavior that depends on a migration, a compatibility condition, another requirement, or a specific state carries that relationship written in the spec, not only in a prior conversation.
-- **Verification clarity:** Every important requirement states what evidence shows completion — the verification intent, without requiring concrete test files.
+- **Verification clarity:** Every important requirement names an observable check. For each consequential branch, check the starting state, trigger, and expected result. Failure, cancellation, and timeout with different outcomes need distinct checks. Confirm that any required verification environment covers all relevant cases. Concrete test files are not required.
+- **Code entry points:** Check named paths and symbols against the current repository and trace the path the changed behavior actually uses. When runtime behavior changes, an incidental reference or a test alone is not the runtime entry. If no entry exists yet, check that the spec says so rather than naming a future file.
+- **Supersession:** For every affected prior requirement and acceptance check, verify the exact old item and its replacement or explicit removal. Check that unrelated behavior and acceptance remain in force.
 - **Feasibility:** Decisions agree with verified repository constraints and relevant external interfaces.
 - **YAGNI:** The spec contains no unrequested features or speculative framework.
 - **Authority:** All binding behavior and design decisions are present in the spec rather than only in an optional PRD, requirement document, or conversation.
@@ -37,7 +39,7 @@ If delegation or context isolation is unavailable, prohibited, or incomplete, re
 
 ## Calibration
 
-Block approval only for issues that could cause incorrect implementation, unreliable verification, or a necessary design decision during development. Keep wording and stylistic suggestions advisory.
+Block approval only for issues that could cause incorrect implementation, unreliable verification, or a necessary design decision during development. Keep wording and stylistic suggestions advisory. Check the core sections and any needed expansions for new specs and requested reformats. When revalidating an existing Approved spec, do not block on legacy organization alone if the required substance is present.
 
 ## Review Result
 
