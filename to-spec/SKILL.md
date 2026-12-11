@@ -13,7 +13,8 @@ Treat the resolved design as input. Own document structure, review, and status c
 
 - Make the spec self-contained. PRDs and requirement documents are optional inputs, not required reading for implementation.
 - Assign stable spec requirement IDs (`S1`, `S2`, ...). Downstream plans and development must reference these IDs. Preserve existing IDs when updating.
-- Include only verified existing paths and symbols. Do not predict future file layouts or include code snippets.
+- Use `Code Entry Points` to list verified existing paths and symbols that the changed behavior actually reaches. Say what triggers each entry. Add an affected caller or an existing test entry only when it helps trace the change or verify it. If no entry exists yet, say so. Do not predict future file layouts, list every affected file, or include code snippets.
+- When replacing any part of a prior spec, use `Supersedes` in both forms. Link the prior spec, identify each replaced requirement and acceptance check, and map each one to its new item or explicit removal. Use the old ID when available; otherwise use the section and identifiable text. Say when no corresponding old check exists. Unlisted behavior and checks remain in force.
 - Record meaningful alternatives and trade-offs; do not invent alternatives to satisfy a quota.
 - Omit sections that add no decision or acceptance information. Keep applicable constraints even for a small change.
 - Use `Draft` until the user explicitly approves the exact reviewed semantic content; then set `Approved`. That status-only change does not require another approval.
@@ -27,28 +28,36 @@ Treat the resolved design as input. Own document structure, review, and status c
 
 ## Template
 
-Start with this core. For a local change it can be the whole spec. Add detail where a developer would otherwise have to guess; the review, approval, and handoff rules do not change with document length.
+Organize one spec for reading in layers: review the direction first, then find the binding decisions, then locate the acceptance checks and code entry points. Use the short form by default for a local change that reuses existing contracts. Use the expanded form when the spec changes a material cross-module or external contract, permission boundary, non-trivial state flow, data or release compatibility, or requires a combined acceptance scenario. Merely replacing a local rule does not require the expanded form.
 
 ```markdown
 # Spec: <title>
 
 - Status: Draft | Approved
-- Supersedes: <prior spec path; omit unless replacing a spec>
 - Direct request: <what should change>
+- Supersedes: <prior spec link and exact mapping of replaced requirements and acceptance checks; omit when none>
 
 ## Context & Change Boundary
-
-<What happens now, what must stay unchanged, and any fixed design decision or verified code anchor needed to make the change.>
+<Current behavior, the chosen direction for a local change, and what must stay unchanged.>
 
 ## Requirements & Acceptance Criteria
 
-### S1: <Observable Requirement>
+### S1: <observable behavior, not just a component name>
+- Expected outcome: <what the user, caller, or system can observe>
+- Boundary and error behavior: <important cases and outcomes; omit when none apply>
+- Acceptance: <starting state, action or trigger, and observable completion condition>
 
-- Expected behavior: <observable outcome, including applicable boundary and error cases>
-- Acceptance: <what must be observed and how to verify it>
+## Code Entry Points
+- `<verified path>` / `<existing symbol>`: <what triggers this entry; say if no entry exists yet>
 ```
 
-For a broader design, expand the relevant sections or add named ones for interfaces and data flow, UI interaction and states, compatibility and migration, rollout, operational risks, testing, or consequential trade-offs. Include verified related files where they explain a decision. State each fact once; a short spec is sufficient only when it is self-contained.
+For the expanded form, keep those three sections and insert the following in this order:
+
+1. **Design Overview**, before requirements. Summarize the chosen approach, the main flow and responsibility boundaries, and any trade-off a reader needs to judge the direction. Use a short narrative, table, or diagram, whichever shows the design most clearly. Refer to the binding rules by ID or section; the overview must not introduce rules found nowhere else.
+2. **Key design decisions**, after requirements, under headings named for the actual decisions. Check the relevant user flow, ownership and external contracts, data and access, state and recovery, compatibility and rollout, and performance or operational constraints. Expand only what constrains implementation or release and needs more than a local requirement. For a storage change, state the data rules and treatment of existing data; for a migration, also state failure, compatibility, and rollback behavior where applicable. Put risks and meaningful trade-offs beside the decisions they affect.
+3. **End-to-End Acceptance**, before code entry points, only when checking individual requirements does not prove their interaction. Describe the full scenario and reference the affected requirement IDs. Do not copy the individual checks.
+
+For both forms, cover distinct consequential branches such as failure, cancellation, and timeout. State a required verification environment once and make its scope explicit. Keep each binding rule in one place; link to it rather than restating it in the overview, other sections, or a separate test list. Record decisions and required outcomes, not implementation steps. Do not add empty sections or change the review, approval, or handoff rules.
 
 ## Final Review
 
