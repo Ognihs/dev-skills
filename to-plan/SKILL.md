@@ -64,12 +64,16 @@ Record `Source spec: <path> + <approved content identifier, when practical>` and
 
 ## Final Review
 
+Review the complete draft before handoff. Use one fresh, read-only reviewer when the plan relies on a material cross-module contract, non-trivial state recovery, migration or cutover, or compatibility behavior. Otherwise, self-review. Give the reviewer the approved spec, repository instructions, current repository baseline (including relevant local changes), and draft. Ask them to trace the acceptance scenarios in source before reading the draft, without the author's reasoning or conclusions. Report only material issues: scenario, source evidence, consequence if executed as planned, and affected step or coverage entry. The planner verifies each finding.
+
+If independent review is unavailable, not permitted, or incomplete, perform the same checks for the affected scope and report that scope as self-reviewed, with the reason and any evidence limits. Do not treat unverified material assumptions as established. This review is part of planning, not a separate approval or routing gate.
+
 Before completion check and repair:
 
 - [ ] Every approved requirement is fully covered by the ordered units or explicitly verified as already satisfied; partial mappings distinguish delivered, already satisfied, and remaining portions.
 - [ ] Every unit defines its delivery boundary, reserved work, acceptance criteria, and verification; every step has requirement coverage, usable anchors, verification, and a verifiable completion criterion.
 - [ ] Step boundaries reduce simultaneous reasoning where practical, with clear prerequisite contracts; coupled invariants remain intact. A fresh executor can locate and verify the increment without rediscovering its coordination, while still owning local implementation design.
-- [ ] Recheck each claim about current behavior that determines a change location, reuse scope, or dependency. Do the cited anchors show that relationship for the target scenario? For a planned dependency, identify the step that supplies the contract before another step relies on it. Mark new artifacts and verification entry points.
+- [ ] Re-derive consequential paths from the approved acceptance scenarios and current repository, not just the draft's anchors. Check the caller, branch, configuration, or existing consumer most likely to invalidate each material assumption, including work marked already satisfied. For each missing connection the spec requires, identify the step that establishes it before use and the check that would fail if it were absent. Mark new artifacts and verification entry points. Repair the draft and recheck affected steps and their dependents before handoff.
 - [ ] Verification proves critical connections and the selected stable states, with remaining overall delivery checks assigned to the final unit.
 - [ ] The plan contradicts nothing in the spec, adds no spec-level decisions, and repeats no design rationale; a fresh executor can use it without discussion history.
 
