@@ -1,6 +1,6 @@
 ---
 name: discover-initiative
-description: Resolve a large, foggy initiative across multiple agent sessions by maintaining one concise discovery document, advancing one dependency-aware question at a time, and finishing with a formal requirement. Use when material unknowns remain, their dependencies are unclear, or the problem cannot be understood reliably in one session. Do not use for a well-scoped request, an existing substantial requirement input, technical design, implementation planning, or coding.
+description: Resolve a large, foggy initiative across multiple agent sessions by maintaining one concise discovery document, resolving questions in dependency order, and finishing with a formal requirement. Use when material unknowns remain, their dependencies are unclear, or the problem cannot be understood reliably in one session. Do not use for a well-scoped request, an existing substantial requirement input, technical design, implementation planning, or coding.
 ---
 
 # Discover an Initiative
@@ -12,17 +12,17 @@ Turn uncertainty into requirement-ready knowledge. Maintain the current state in
 - Facts are the agent's responsibility; product decisions are the user's. Investigate available code, docs, history, data, and tools before asking the user.
 - When effort could change a product choice, check the capability that drives the difference before asking. Point to the relevant code or other direct evidence. Explain what each outcome would require beyond current behavior in plain terms. If a decisive fact cannot be checked yet, say how the answer would change the comparison and keep that fact open after the user chooses.
 - Put a concern in Fog until it can be stated as a precise question. A question may be open even when its answer is unknown.
-- After initial mapping, advance one primary question per invocation. Supporting investigation may serve that question but must not silently open another workstream.
+- Discuss one product decision with the user at a time. Investigate multiple questions when useful, without expanding the agreed scope.
 - Record only findings that affect requirements, scope, risk, dependencies, or the next question. Link evidence instead of copying raw output.
 - Do not design the solution, plan implementation, write production code, or treat current behavior as intended behavior.
 
 ## Workflow
 
-1. **Initialize or resume.** If a discovery document exists, read it completely and continue without relying on prior conversation. Otherwise define an outcome-oriented Destination, scan the problem breadth-first, create precise questions for what is visible, leave the rest in Fog, write the document, and stop after mapping.
-2. **Choose the frontier.** Treat every `Ready` question as the frontier. Prefer the question that unlocks the most dependencies, could most change scope or Destination, or carries the greatest irreversible risk. If no question is ready but Fog remains, investigate the highest-impact fog enough to sharpen it. If progress requires unavailable external input, set the document to `Waiting` and name exactly what is needed.
-3. **Resolve one question.** Inspect evidence, ask one to three focused questions where user intent is required, or run a bounded disposable experiment. Classify the outcome as resolved, waiting, split into sharper questions, superseded, or out of scope.
+1. **Initialize or resume.** If a discovery document exists, read it completely and continue without relying on prior conversation. Otherwise define an outcome-oriented Destination, scan the problem breadth-first, create precise questions for what is visible, leave the rest in Fog, write the document, and proceed to step 2.
+2. **Choose the frontier.** Treat every `Ready` question as the frontier. Prefer the question that unlocks the most dependencies, could most change scope or Destination, or carries the greatest irreversible risk. If no question is ready but Fog remains, investigate the highest-impact fog enough to sharpen it. If a question needs a user decision or unavailable input, advance other questions whose findings will still be useful regardless of the answer. Address the prerequisite before investigating any question whose scope or direction depends on its answer.
+3. **Resolve one question.** Inspect evidence, ask one to three focused questions about the same decision where user intent is required, or run a bounded disposable experiment. Classify the outcome as resolved, waiting, split into sharper questions, superseded, or out of scope.
 4. **Rewrite the map.** Move a resolved question to one compact result, update dependencies, promote newly precise Fog, remove stale questions, and keep each conclusion in exactly one section.
-5. **Check readiness.** Mark the document `Ready` only when the Destination and scope are stable, initiative-shaping product, compatibility, feasibility, and migration unknowns are resolved or explicitly accepted, bounded changes and their dependencies are clear, and remaining questions are non-blocking and owned by a bounded change.
+5. **Check readiness.** Mark the document `Ready` only when the Destination and scope are stable, initiative-shaping product, compatibility, feasibility, and migration unknowns are resolved or explicitly accepted, bounded changes and their dependencies are clear, and remaining questions are non-blocking and owned by a bounded change. If `Ready`, move to Completion and Handoff. Otherwise, repeat steps 2–5 while there is useful investigation to do. If no useful investigation remains and a user decision or missing input still blocks progress, mark the document `Waiting` and record what is needed and why. When it arrives, update the map and return to step 2.
 
 ## Compactness
 
