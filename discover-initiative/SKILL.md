@@ -13,6 +13,7 @@ Turn uncertainty into requirement-ready knowledge. Maintain the current state in
 - When effort could change a product choice, check the capability that drives the difference before asking. Point to the relevant code or other direct evidence. Explain what each outcome would require beyond current behavior in plain terms. If a decisive fact cannot be checked yet, say how the answer would change the comparison and keep that fact open after the user chooses.
 - Put a concern in Fog until it can be stated as a precise question. A question may be open even when its answer is unknown.
 - Discuss one product decision with the user at a time. Investigate multiple questions when useful, without expanding the agreed scope.
+- If plausible readings of the goal or scope would lead to different investigations, check available evidence first. If a product decision is still needed, briefly restate the intended outcome in your own words and ask one question that distinguishes the readings. Do not make the restatement a separate approval step. Revisit settled intent only if a material change or conflict warrants it.
 - Record only findings that affect requirements, scope, risk, dependencies, or the next question. Link evidence instead of copying raw output.
 - Do not design the solution, plan implementation, write production code, or treat current behavior as intended behavior.
 
