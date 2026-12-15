@@ -72,7 +72,7 @@ When adopting the complete workflow, add equivalent rules to the project's agent
 - Treat approved specs as authoritative for intended behavior and fixed decisions within their scope. Respect the agreed project architecture elsewhere; an approved spec takes precedence over a conflicting architecture statement. Code establishes implemented behavior, and code/architecture differences must be recorded rather than silently adopted as design decisions.
 - Changing an agreed architectural decision requires an approved spec or renewed user agreement. Updating code evidence and implementation status in the same architecture document does not by itself change that decision.
 - Any semantic modification to an approved implementation spec returns it to Draft and requires final review and renewed approval. Before implementation starts, update the original only when the user authorized editing that spec. Once implementation has started, preserve the original as a historical baseline unless the user explicitly requests modifying that spec; a request to change implemented behavior is not that permission. Otherwise capture the change in a new Draft spec that supersedes it.
-- Commit `docs/specs/` and `docs/architecture.md` with the code. Ignore other content under `docs/` unless project instructions say otherwise.
+- Commit `docs/specs/`, `docs/requirements/` and `docs/architecture.md` with the code. Ignore other content under `docs/` unless project instructions say otherwise.
 - Do not make a design document reference or depend on files ignored by Git.
 - When an approved spec and the architecture document conflict, follow the spec within its scope and reconcile the architecture document. For current implementation, verify claims against checked-out code and configuration rather than document dates.
 - After completing changes, update `README.md` only if it already exists and verified project facts or navigation paths (such as commands, configuration, architecture boundaries, or primary entry points) have materially changed. Update only the directly affected statements, do not create a new `README.md` if one does not exist, and do not rewrite unrelated content.
@@ -80,10 +80,11 @@ When adopting the complete workflow, add equivalent rules to the project's agent
 ### Architecture
 
 - Unless an approved design states otherwise, organize application code by business capability. Add technical layers only when they separate real responsibilities; avoid ceremonial structure.
-- Let each module own its business rules, data, tests, and narrow public contract. Keep internals private and do not directly access data owned by another module.
+- Keep rules, data, and tests that protect the same business rules and change for the same reason in one module. Expose a narrow public contract so callers do not have to repeat internal decisions or coordinate internal steps. Keep internals private and do not directly access data owned by another module.
 - Keep module dependencies acyclic and directed toward stable business policy. Keep business code independent of UI, transport, persistence, frameworks, and vendor SDKs.
 - Express important business rules explicitly in named code, types, constraints, and tests. Validate external data and isolate side effects at system boundaries.
-- Avoid ownerless `common`, `utils`, pass-through abstractions, and god modules. Share code only when current consumers have stable common semantics.
+- Treat large hand-written source and test files as a review signal, not a line limit. Look for unrelated responsibilities that are hard to find, change, or test. Split by ownership or reason to change, not to reduce line count. Preserve meaningful test coverage. Review generated files through their source or generator.
+- Avoid ownerless shared modules and pass-through layers that leave decisions or coordination to callers. Share code only when current consumers have stable common semantics.
 - When the project has a user interface, maintain one shared navigation shell, component and token source of truth, URL-synced state rule for reloadable filters/tabs/pagination, and consistent form, loading/empty/error, and destructive-action patterns across screens.
 - Enforce important architectural boundaries with types, dependency checks, architecture tests, or CI, with actionable failure messages.
 
@@ -93,6 +94,8 @@ When adopting the complete workflow, add equivalent rules to the project's agent
 - Unless the user states otherwise, assume the project serves at most a few hundred users. Avoid overengineering and accept non-critical information-security, concurrency, and edge-case risks when addressing them would add disproportionate complexity.
 - Prefer the clearest, simplest solution that correctly satisfies the current requirement. Reuse existing code and language or framework capabilities before adding abstractions, dependencies, files, or configuration.
 - Do not design for hypothetical future requirements or perform unrelated refactoring. Add complexity only when the current problem requires it.
+- Verify factual assumptions that could change the work. Use current code, configuration, or reproducible checks. State what you could not verify instead of treating it as fact.
+- Remove only temporary files and resources created for the current task that are no longer needed. Keep user files, needed build outputs and caches, and acceptance evidence, including records of tests that failed as expected before the fix.
 ```
 
 See [AGENTS.md](AGENTS.md) for the repository's workflow-maintenance rules.
