@@ -31,6 +31,7 @@ Turn an idea, product context, or existing requirement document into agreed beha
 ## Evidence Rules
 
 - For a new idea independent of existing behavior, discuss product intent without requiring code inspection.
+- Before asking the user to choose or recommending an outcome, check the key fact if feasibility, implementation effort, or ongoing work could change the choice. Compare the simplest outcome that meets the user’s goal with what the extra effort buys, in plain language. If the fact remains unknown, explain how it could change the choice. Record the user’s intent separately from the unverified assumption. Block confirmation only when the unknown prevents defining scope, core behavior, or acceptance.
 - When a requirement relies on claims such as "already supports," "preserve compatibility," or "replace the existing flow," inspect the relevant implementation, tests, and configuration. Stop once the claimed behavior and material constraints are sufficiently established; do not expand into a general architecture audit.
 - If the user requests product-only discussion, respect that boundary and label unverified current-behavior claims as assumptions.
 - When code or other evidence is unavailable, state what could not be verified. A missing fact that prevents defining scope, core behavior, or acceptance remains blocking; deliver a partial draft if it cannot be resolved.
