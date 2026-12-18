@@ -1,6 +1,6 @@
 ---
 name: to-plan
-description: Turn an approved spec and the current repository into one complete, file-level delivery plan for the agent that will implement it. Use after the spec is approved and before development starts, when delivery needs staged units or non-local implementation coordination. Do not use for design decisions, requirement work, or deciding whether a plan is needed.
+description: Use an approved spec and current code to write one ordered, verifiable delivery plan for the work that remains. Use when asked to plan staged delivery or coordination across modules, including after part of the work is done. Do not use to decide whether a plan is needed, reopen design decisions, or implement the work.
 ---
 
 # Spec to Delivery Plan

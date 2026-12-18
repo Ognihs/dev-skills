@@ -1,6 +1,6 @@
 ---
 name: clarify-requirements
-description: Clarify a product idea or refine an existing requirement draft into a concise requirement document, checking current code only where the intended behavior depends on it. Use when the user wants to explore, organize, or improve requirements or create a PRD before technical design. Do not trigger merely because a coding request is vague, or use for technical design, implementation planning, coding, or a critique without requirement writing.
+description: Turn a specific product idea or an existing requirements draft into clear scope, expected behavior, and acceptance criteria. Use when the user wants to define or refine requirements, not merely because a coding request is vague.
 ---
 
 # Clarify Requirements

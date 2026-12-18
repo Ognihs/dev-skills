@@ -1,6 +1,6 @@
 ---
 name: diagnose
-description: Diagnose and repair hard bugs, failures, flaky behavior, and performance regressions through evidence collection, minimisation, boundary localisation, falsifiable hypotheses, and regression verification. Use when a user reports something broken, throwing, incorrect, intermittent, or slower than before, or asks to diagnose, debug, root-cause, or fix a bug. Diagnose before changing project files, and cross an explicit user-controlled change gate before applying a fix.
+description: Diagnose an existing failure, incorrect result, intermittent bug, or performance regression. Use when the user wants to find the cause or fix the problem. Diagnose before editing project files and get explicit user approval before applying a fix.
 ---
 
 # Diagnose and Repair

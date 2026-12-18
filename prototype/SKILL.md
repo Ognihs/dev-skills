@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Build a disposable prototype to answer a bounded design question, using an interactive terminal app for logic or state, or several UI variants on one route. Use when the user asks to prototype, exercise a data model or state machine, mock up a UI, or compare design options. Deliver runnable evidence and a finding, not production integration.
+description: Build a disposable, runnable prototype for a specific question about behavior, data, or UI. Use when the user asks for a runnable prototype or when trying the behavior or working variants would answer the question better than discussion. Do not use for discussion alone or production implementation.
 ---
 
 # Prototype a Design Question

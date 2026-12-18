@@ -1,6 +1,6 @@
 ---
 name: create-html-artifact
-description: Explicit invocation only. Use only when the user names `create-html-artifact` and asks to use it; never activate automatically from a request for HTML, a report, architecture material, a showcase, a dashboard, or slides. Turn user-supplied files, notes, data, or a bounded description into a polished, tastefully art-directed HTML report, architecture explainer, one-page showcase, static information dashboard, or browser-based slide deck using only vanilla HTML, CSS, JavaScript, and inline SVG. Do not use for production web UI, canonical requirement or design documents, PPTX/PDF output, or choosing unresolved software architecture.
+description: Use only when the user explicitly asks for `create-html-artifact` by name. Create a standalone HTML report, explainer, showcase, static dashboard, or slide deck, not a production web UI or canonical spec.
 ---
 
 # Create an HTML Artifact

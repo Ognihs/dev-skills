@@ -1,6 +1,6 @@
 ---
 name: feature-dev
-description: Implement and verify an approved technical design spec, optionally together with its implementation plan and a selected delivery scope. Use when intended behavior and fixed design decisions are already captured in an approved spec. Do not use for product discovery, initial architecture design, unapproved requirements, bug diagnosis, or plan creation.
+description: Implement and verify an approved technical spec. Use when the task is to deliver the approved change or a selected part of it, with or without an implementation plan.
 ---
 
 # Deliver an Approved Feature

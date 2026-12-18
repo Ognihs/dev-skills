@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Persist or update an already resolved coding/development design as a self-contained technical spec, review or revalidate an existing spec, and maintain its approval status. Use directly when a complete resolved design must be captured or an existing spec needs review, including when implementation is the eventual goal, or as the documentation step of a design workflow. Do not use for product discovery, requirement refinement, unresolved design decisions, design negotiation, implementation planning, or coding.
+description: Write or update a technical spec for a settled software design, or review or revalidate an existing spec. Use also to assess, after approval, whether development can start directly or needs a delivery plan. Do not use to settle open design decisions or write the plan.
 ---
 
 # Write a Design Spec

@@ -1,6 +1,6 @@
 ---
 name: discover-initiative
-description: Resolve a large, foggy initiative across multiple agent sessions by maintaining one concise discovery document, resolving questions in dependency order, and finishing with a formal requirement. Use when material unknowns remain, their dependencies are unclear, or the problem cannot be understood reliably in one session. Do not use for a well-scoped request, an existing substantial requirement input, technical design, implementation planning, or coding.
+description: Explore a broad initiative when it is still unclear which questions need answers or which decisions depend on others. Map the questions and narrow the scope before writing requirements. Do not use for a bounded change or to refine an already substantial requirements draft.
 ---
 
 # Discover an Initiative

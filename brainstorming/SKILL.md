@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Resolve the material technical design decisions for a coding idea or software change through project inspection, focused questioning, approach comparison, and incremental validation, then orchestrate its approved spec. Use before implementing any feature, component, behavior change, or non-trivial refactor when design decisions remain, with or without an optional PRD or requirement document. Do not use for bug diagnosis, for implementing an already approved spec, or when the design is already resolved and only needs to be persisted or reviewed as a spec.
+description: Resolve open technical design choices for a software change and take the agreed design through spec approval. Use when important choices about how to build the change are still open, not when a settled design only needs to be documented or an approved spec implemented.
 ---
 
 # Brainstorming Ideas Into Specs
