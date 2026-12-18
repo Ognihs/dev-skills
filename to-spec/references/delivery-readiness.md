@@ -23,6 +23,8 @@ Any of these recommend generating an implementation plan instead of direct devel
 - cross-module or cross-step sequencing where contracts are not yet bounded by the spec and repository patterns, and a wrong early choice causes heavy rework;
 - several materially different implementation paths with high rework, verification, or interruption-recovery cost.
 
+Include shared verification in this judgment when an early choice about setup or observation constrains later increments and a wrong choice would cause substantial rework. Reusing a test suite alone does not warrant a plan.
+
 File count, code volume, or touching multiple modules or layers alone is not a signal when the spec and repository patterns already bound their contracts.
 
 ## Outcomes

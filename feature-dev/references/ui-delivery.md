@@ -30,6 +30,8 @@ Apply these rules whenever the selected delivery scope adds or modifies user-fac
    - zero new browser console errors or runtime framework/accessibility warnings.
 3. **Host-agnostic fallback:** When live browser rendering is unavailable or blocked by the environment, a spec- or repository-mandated browser check remains a blocked required check; for supplementary rendered inspection, run all available automated UI, type, and build checks, perform a static audit against the rules above, and record a reasoned disposition in Delivery stating that rendered browser verification was not run and why. Never claim rendered UI verification from source reading or simulated-DOM tests alone.
 
+For asynchronous interactions, wait for an observable state tied to the operation and target. On failure or timeout, record the failed step, expected condition, and last observed state to distinguish unmet prerequisites, a stale locator, and a product defect. Prefer accessible roles and names over fragile DOM structure. Avoid fixed sleeps as a substitute for readiness.
+
 ## Gotchas
 
 - Shipping a populated happy-path view whose empty, error, or failed-save path wipes user input or strands the user without a next action.

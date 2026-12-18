@@ -62,7 +62,7 @@ Role and return: complete role reference, assigned questions or perspectives, re
 
 ## Phase 2: Implementation Discovery
 
-Verify entry points, affected callers, and tests in current code. Use supplied anchors first. Trace the main call chain yourself, then check any other paths affected by the change. Check key implementation or compatibility assumptions against the caller, branch, or configuration most likely to disprove them, using a runtime check only if the source evidence is inconclusive. Delegate only an unresolved question needing substantial separate investigation, such as whether a legacy consumer still requires the old format. Load [`references/code-explorer.md`](references/code-explorer.md) only for that assignment. Keep assignments disjoint.
+Start with supplied anchors and focused searches to verify entry points, affected callers, and tests in current code. Expand beyond relevant excerpts when the decision or risk requires it. For large diffs, logs, or test runs, inspect the relevant output and retain the evidence needed for review. Trace the main call chain yourself, then check any other paths affected by the change. Check key implementation or compatibility assumptions against the caller, branch, or configuration most likely to disprove them, using a runtime check only if the source evidence is inconclusive. Delegate only an unresolved question needing substantial separate investigation, such as whether a legacy consumer still requires the old format. Load [`references/code-explorer.md`](references/code-explorer.md) only for that assignment. Keep assignments disjoint.
 
 Establish the critical flows, contracts, state changes, public test seams, and operational concerns within scope. Before changing user-facing UI, read [`references/ui-delivery.md`](references/ui-delivery.md) and apply it through review. Identify a comparable control on an adjacent screen and record the pattern to reuse. If none exists, record that and check against the project's established UI rules. Do not use neighboring UI to override the approved spec.
 
@@ -76,7 +76,7 @@ After exploration:
    - **Behavior cannot be observed automatically within scope and fixed design:** cite repository evidence showing why no correct automated observer can be added, and select the strongest practical check.
    - **Declarative, generated, or non-executable artifact:** identify the deterministic validator, build, or dry run that verifies the criterion. Artifact type alone does not waive feasible tests of executable behavior.
 
-Record the chosen check and any required alternative-verification rationale. Proceed once critical connections and test seams are verified for the selected scope; revisit only what new evidence calls into question.
+Record the chosen check and any required alternative-verification rationale. Proceed once critical connections and test seams are verified for the selected scope; stop exploring when further reading is unlikely to change implementation, verification, or risk assessment. Revisit only what new evidence calls into question.
 
 ## Phase 3: Implementation
 
@@ -86,9 +86,15 @@ Record the chosen check and any required alternative-verification rationale. Pro
 4. Keep tests on observable behavior and mock only unavoidable external boundaries. Test the effects of constants, configuration, and adapters rather than source text or mock presence alone; test application contracts rather than unchanged framework mechanics. Derive expected values from an independent source of truth, such as the approved spec, a worked business example, or a known-correct result; never compute them by repeating the production algorithm or calling the code under test. For `alternative verification`, run the recorded strongest check and retain its rationale and result; never use it to bypass feasible behavioral testing.
 5. Before advancing, run the current increment's targeted validation; for a plan step, satisfy its verification and completion criterion with evidence. Existing regression checks alone do not establish new behavior; for user-facing UI, automated unit or DOM checks alone do not establish rendered usability — run the rendered verification in `ui-delivery.md`, including comparison with the selected control or established UI rules in the affected states. Record what you checked or why browser inspection could not run; apply the Evidence Rules. During implementation and review repairs, run the smallest set of cases that exercises the changed behavior and its direct regression risks. Use the test runner’s case or scenario filter when available. Run the required full regression at the end of the delivery unit, or at the end of the selected scope. If the final unit’s regression also covers the full spec, reuse that result for spec completion.
 
+When creating or materially extending a suite, make each independent scenario runnable from a known state without executing unrelated scenarios. Reuse setup and runner features where practical. Keep sequences together when their history matters and preserve full regression coverage. Bound waits and shutdown. On success, failure, or timeout, release resources the check owns and preserve the original failure. A hung run has not passed even if its assertions succeeded.
+
+For unexpected failures, locate the first divergence between expected and actual behavior using the smallest reliable reproduction. If the same failure recurs, reassess before editing again. Use new evidence or a specific prediction that distinguishes plausible causes. Avoid identical reruns unless testing intermittency. Retry environment blockers only under the Evidence Rules. After a focused fix, verify the original failure path if the focused check omitted relevant conditions.
+
 Before closing an increment with automated tests, mentally check relevant wrong branches, wrong arguments, and missing required state changes or side effects. Strengthen tests when a realistic in-scope error would escape them; this check does not require mutation-testing infrastructure or tests for every private method.
 
 Distinguish patch failures from pre-existing or environment failures and fix in-scope regressions before review. Apply the Clarification Gate when implementation or test evidence invalidates a design assumption or makes faithful implementation infeasible.
+
+Once the selected increments meet their completion criteria, required evidence is ready, and known in-scope regressions are addressed, proceed to review. Reopen completed checks only for a change, new evidence, or a concrete coverage gap.
 
 ## Phase 4: Independent Review
 

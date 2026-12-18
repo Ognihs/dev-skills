@@ -9,7 +9,7 @@ Generate one complete plan covering the whole remaining spec. Reduce repository 
 
 ## Entry Check
 
-Require an approved spec with requirement IDs, repository instructions, and current code. Read them completely, then:
+Require an approved spec with requirement IDs, repository instructions, and access to current code. Read the complete spec and repository instructions. Inspect current code, tests, and configuration along the paths relevant to the following checks.
 
 1. Verify the spec is `Approved`; a Draft spec has no plan, report it instead.
 2. Inspect the repository for work already delivered; plan only what remains.
@@ -31,7 +31,9 @@ Each step states: covered requirement IDs (full or partial), genuine dependencie
 
 Before drafting, read [`references/plan-template.md`](references/plan-template.md) completely and use its default structure in the user's language. Preserve source, coverage, delivery boundaries, implementation intent, and verification information; omit optional fields with no useful content instead of filling them with `N/A`. Include a delivery overview only when the structure or ordering needs explanation.
 
-## Step Granularity
+## Unit and Step Granularity
+
+- Consider separate units when distinct lifecycles, entry points, or verification environments can yield independently deliverable states. Weigh the benefit against repeated setup, review, and integration. A shared screen or test command alone does not bind behaviors into one unit.
 
 - Split broad work when separately verifiable increments reduce the behaviors, state lifecycles, or data paths the executor must reason about together. When an increment supplies a later one, state the contract the latter can rely on. Sharing a file or verification command does not establish a single step.
 - Keep coupled mechanisms together when splitting would make every step reconstruct the same invariants or leave no verifiable intermediate result. Do not introduce production scaffolding solely to manufacture step boundaries.
@@ -56,6 +58,7 @@ Record `Source spec: <path> + <approved content identifier, when practical>` and
 - State only genuine dependencies and name the capability or contract each supplies; earlier position alone is not a dependency. Fixed module-level decisions record necessary coordination, not repeated spec requirements or new spec-level decisions.
 - Cite every existing path and symbol from verified repository state, never memory.
 - A step may reference its unit's shared anchors. Use test-first automation when meaningful; otherwise identify the strongest practical verification and explain why. Verification commands must use known repository facilities when practical; mark a new verification entry point and the step that will establish it. Completion criteria describe observable results, not actions performed.
+- When later increments depend on a new verification capability, name the step that establishes it, the setup or observation it supplies, and which behaviors need focused runs. Preserve sequences whose history is part of the check. Leave the runner and private test design to the executor unless a shared contract requires otherwise.
 - Where approved behavior is easy to misread, add a small representative case to the existing test-first or completion information: initial conditions, event order or input, and observable result. Examples clarify approved behavior; they neither add decisions nor replace complete acceptance coverage. Do not require examples for straightforward steps or enumerate every edge case.
 - Unit verification proves the delivered behavior and critical connections, including required migration, compatibility, regression, and — when user-facing UI is delivered — automated behavioral checks plus a supplementary rendered walkthrough of applicable navigation, state persistence, and non-happy UI states when live browser rendering is available (unless the spec or repository makes browser E2E mandatory). Assign remaining overall delivery checks to the final unit. Expand approved migration, rollout, and recovery requirements into dependencies, steps, and acceptance checks; stop if a necessary spec-level strategy is missing.
 - The plan requires no user approval; offer a quick review without blocking on it. Design discussion history and alternatives stay out of the plan.

@@ -36,6 +36,7 @@ When a specific question would be materially clearer visually, read [`references
 ## Design Rules
 
 - Whenever effort could affect a choice, compare options against the simplest credible approach that meets the goal. Point to the closest existing implementation if available. Explain what each option can reuse, what adds work, and what benefit that work buys. Include recurring work when it affects the choice. Use relative estimates by default. Give a time range only when the scope and comparable work support it.
+- For consequential state transitions, asynchronous work, or external failures, walk through how to establish the starting state, trigger the behavior, and observe the result through stable boundaries. Resolve any design choice needed for reliable verification now. Leave test tooling and local setup to implementation.
 - Before recommending an option, check assumptions that could reverse the recommendation. If one remains unresolved, explain how the recommendation depends on it.
 - Treat current code as evidence of existing behavior and constraints, not as the definition of intended behavior.
 - Respect the agreed project architecture unless the scoped approved spec explicitly changes it. The spec takes precedence where the two conflict; carry the relevant architecture constraints or their intended change into the self-contained spec.

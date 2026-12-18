@@ -31,7 +31,7 @@ Covers:
 Prerequisites / contracts:
 - <verified existing capability and the specific contract this unit relies on>
 - Unit <N> — <state or contract that must be established first>
-- <required execution or verification environment conditions; omit when unnecessary>
+- <required environment or shared verification capability and the step that provides it; omit when unnecessary>
 
 Fixed module-level decisions:
 - <responsibility allocation, reuse location, or cross-module coordination decision>
@@ -49,7 +49,7 @@ Anchors:
 - Anchors: <reference unit anchors; add step-specific anchors when necessary>
 - Intent: <bounded increment and where it connects; clarify reserved work only when needed, without private implementation design>
 - Test-first: <behavior to verify first and its test seam; add a representative initial condition, input or event order, and expected result when easy to misread; for alternative verification, state the method and reason>
-- Verify: <concrete command or executable manual check>
+- Verify: <focused command or procedure for this increment and its direct risks>
 - Done when: <observable result proving this step is complete>
 
 ### Step 1.2: <Verifiable implementation increment>
@@ -59,14 +59,14 @@ Anchors:
 - Anchors: <relevant anchors>
 - Intent: <bounded increment, connection, and any necessary scope clarification>
 - Test-first: <behavior and test seam, with a representative case when useful, or justified alternative verification>
-- Verify: <command or check>
+- Verify: <focused command or procedure for this increment and its direct risks>
 - Done when: <completion evidence>
 
 Unit acceptance:
 - <observable condition that must hold within this unit's delivery boundary>
 
 Unit verification:
-- <command or check> — <result proving the acceptance condition holds>
+- <command or procedure> — <result proving the stable unit outcome; reference valid step evidence where sufficient>
 - <required cross-module, migration, compatibility, or regression check>
 - <in the final unit, add any overall delivery checks not yet covered>
 
