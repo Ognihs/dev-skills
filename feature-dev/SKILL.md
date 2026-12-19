@@ -14,7 +14,7 @@ The main agent owns delivery, shared decisions, integration, and acceptance. Fol
 Require a complete approved spec; optionally also its implementation plan and an execution scope — the full plan or one or more complete delivery units. When no plan is supplied, the execution scope is the complete spec; deliver directly from the spec rather than requesting or generating a plan. Read the complete inputs at intake and keep them available for reference and recovery. During implementation, focus on the current increment and its necessary context while retaining the selected scope's overall constraints. Check:
 
 1. The spec is `Approved` and has requirement IDs. The plan, when present, maps its units and steps to those IDs.
-2. At intake, prove every prerequisite outside the selected scope from current repository evidence. Verify the required capability and contract, tracing existing consumers where the work relies on their behavior. If a selected step adds the connection, verify that wiring in that step. For a delivery unit, its scope, exclusions, acceptance criteria, and reserved work define the boundary; IDs alone do not.
+2. At intake, verify prerequisites that determine whether the selected scope can proceed. Verify increment-specific prerequisites when entering that increment. Use current repository evidence and trace existing consumers when the current change relies on their behavior. If a selected step adds the connection, verify that wiring in that step. For a delivery unit, its scope, exclusions, acceptance criteria, and reserved work define the boundary. IDs alone do not.
 
 The plan, when present, is an immutable execution input: read it for any purpose, never edit it for progress tracking, drift repair, or implementation decisions. Local plan artifacts are execution inputs, not implementation changes — exclude them from implementation diffs, changed-file summaries, review scope, and delivery artifacts, while preserving them on disk.
 
@@ -68,7 +68,7 @@ Verify the shared constraints that could invalidate work across the selected sco
 
 In Phases 2 and 3, start from supplied anchors and focused searches. Challenge key assumptions against the caller, branch, or configuration most likely to disprove them. Use runtime probes for discovery only when source evidence is inconclusive. Inspect relevant excerpts of large diffs, logs, and test output while retaining evidence for review. Apply the Clarification Gate to conflicts.
 
-Start incremental work once these constraints are clear. Defer later details unless they affect a current decision or risk. Revisit shared decisions only when new evidence warrants it.
+Enter Phase 3 once shared constraints are understood and the first unfinished increment can proceed. Defer implementation paths, local edge cases, and test details of later increments unless they could invalidate a current decision. Revisit shared decisions only when new evidence warrants it.
 
 ## Phase 3: Incremental Development
 
@@ -80,7 +80,11 @@ Repeat discovery, implementation, and verification for one increment at a time. 
 
 **Choose the implementer before detailed exploration.** Implement directly for local changes or when you already have the necessary context. Prefer delegation when a distinct outcome has clear acceptance criteria, involves a separate code path or test setup, and can be accepted without repeating most of the investigation. Implement directly if delegation is prohibited or the host cannot support controlled writes and accessible evidence. Give the worker [the implementation role](references/code-implementer.md), the applicable workflow rules, and the evidence return requirements below. Reuse it for closely related increments when useful, preserving step order and verification at each step.
 
-**The chosen implementer owns exploration through local verification.** Trace the main call chain and verify affected paths, state changes, error handling, and tests in current code. Reconcile findings with the spec and coverage record. Resolve local design within fixed contracts. Stop exploring once you can implement and verify safely. Identify in-scope rules a shared edit will change together. Obtain each required RED before that edit, even for rules tested separately.
+**The chosen implementer owns exploration through local verification.** Start with the next observable behavior. Trace the relevant entry point, existing behavior, and test seam. Once you can write a meaningful failing test or perform the required alternative verification, do so.
+
+Before expanding exploration, identify what remains unknown and how it could change the next action. Trace affected paths, state changes, and error handling as needed to implement the behavior, resolve failures, and verify affected contracts. Reconcile findings with the spec and coverage record. Resolve local design within fixed contracts.
+
+Complete the current increment's implementation and verification before investigating later increments unless shared behavior or dependencies require earlier coordination. Identify in-scope rules a shared edit will change together. Obtain each required RED before that edit, even for rules tested separately.
 
 Before changing user-facing UI, read [`references/ui-delivery.md`](references/ui-delivery.md) and apply it through review. Identify a comparable control on an adjacent screen and record the pattern to reuse. If none exists, record that and check against the project's established UI rules. Do not use neighboring UI to override the approved spec.
 
