@@ -7,7 +7,7 @@ description: Implement and verify a complete approved spec directly, or follow i
 
 Treat the approved spec as the authority for intended behavior and fixed decisions within its scope. Respect confirmed `Agreed` architecture decisions elsewhere; use `Proposed`, `Reconstructed`, or unknown-state architecture only as context. The spec takes precedence where they conflict. Current code is evidence of implementation, not authority over either intended source.
 
-Unless the user explicitly states, otherwise ONLY the main agent may modify files; follow all repository instructions. Keep phase status, acceptance and plan-step tracking, and review findings in the host's built-in task tracker or current context. Record each fact once; do not create repository files solely for progress tracking.
+The main agent owns delivery, shared decisions, integration, and acceptance. Follow repository instructions and user authorization. Only the main agent may delegate. Only the current implementer (main agent or assigned worker) may edit project files. Keep phase status, acceptance and plan-step tracking, and review findings in the host's built-in task tracker or current context. Record each fact once; do not create repository files solely for progress tracking.
 
 ## Entry Contract
 
@@ -33,12 +33,12 @@ Ask only questions that materially affect faithful delivery. Group related quest
 
 ## Delegated Work
 
-Explore directly by default in Phases 2 and 3. Delegate only an unresolved question needing substantial separate investigation. Load [`references/code-explorer.md`](references/code-explorer.md) only for that assignment. Keep assignments disjoint. Follow the independent review requirement in Phase 4. For delegated work:
+Handle simple lookups directly. Leave detailed exploration of an increment to its implementer. Before delegating exploration, ask whether you would still need to read most of the same code to implement or verify the change. If so, investigate directly. Otherwise, prefer delegating a specific independent question when permitted and available, such as whether other consumers rely on the old behavior, where a reusable pattern exists, or what an external dependency guarantees. Load [`references/code-explorer.md`](references/code-explorer.md) only for that assignment. Keep assignments disjoint. Follow the independent review requirement in Phase 4. For all assignments:
 
-- Start each delegated exploration or initial review in a fresh context when supported, without inheriting conversation history. If isolation is unavailable, report that limitation and keep the supplied context bounded. Require read-only work and no further delegation.
-- Supply the dispatch contract below using artifact paths or exact source text. Keep complete authoritative inputs accessible, carry relevant fixed constraints faithfully, and provide only the context needed for the assignment. Follow-up reviews may reuse their original reviewer with the bounded repair context.
-- When splitting work, start independent tasks in each permitted batch before waiting, respecting host capacity and project limits, including background restrictions. Coverage must not shrink with task count; never invent tasks to fill capacity.
-- Synthesize results and verify important claims. For a failed or incomplete delegated task, default to at most one retry or reassignment in total, then cover the gap directly. If independent review is unavailable, prohibited, or incomplete, record why and label the part you cover as self-review.
+- Start each new agent in a fresh context when supported, without inheriting conversation history. If isolation is unavailable, report that limitation and keep the supplied context bounded. Forbid further delegation. Exploration and review are read-only.
+- Supply the dispatch contract below using artifact paths or exact source text. Keep complete authoritative inputs accessible, carry relevant fixed constraints faithfully, and provide only the context needed for the assignment. For related follow-up questions, reuse the original explorer when available and identify relevant changes. Follow-up reviews may reuse their original reviewer with the bounded repair context.
+- For exploration and review, start independent tasks in each permitted batch before waiting, respecting host capacity and project limits, including background restrictions. Coverage must not shrink with task count; never invent tasks to fill capacity.
+- Synthesize results and verify important claims with targeted checks. Reuse supported findings. Reopen an investigated path only to resolve a specific gap, conflict, or change that could invalidate the evidence. For failed or incomplete exploration or review, default to at most one retry or reassignment in total, then cover the gap directly. If independent review is unavailable, prohibited, or incomplete, record why and label the part you cover as self-review.
 
 ```text
 Task: goal, delivery boundary, and exclusions
@@ -47,6 +47,8 @@ Context: verified code anchors or implementation-only diff and baseline
 Evidence: relevant existing verification and unresolved evidence gaps
 Role and return: complete role reference, assigned questions or perspectives, required output, and unfinished scope
 ```
+
+**One writer at a time.** Before delegating implementation or repair, record the current state of affected files (including untracked work) and specify the write scope and required checks. While the worker owns edits, do only independent read-only work or wait. Before any handoff, confirm the previous writer has finished or stopped editing and no processes it started can still write, then reconcile partial edits and evidence against that starting state. A timeout alone does not release ownership. If uncertain, pause affected writes.
 
 ## Evidence Rules
 
@@ -62,7 +64,7 @@ Role and return: complete role reference, assigned questions or perspectives, re
 
 ## Phase 2: Delivery Coordination
 
-Verify the shared constraints that could invalidate work across the selected scope: responsibilities, interfaces, state ownership and ordering, compatibility, operational risks, and shared verification needs. Trace critical shared paths yourself. For shared capabilities the selected work will create, check feasibility now, verify them when established, and confirm they are available before use. A local change may need only a brief check.
+Verify the shared constraints that could invalidate work across the selected scope: responsibilities, interfaces, state ownership and ordering, compatibility, operational risks, and shared verification needs. Check critical shared contracts directly without pre-tracing each increment. For shared capabilities the selected work will create, check feasibility now, verify them when established, and confirm they are available before use. A local change may need only a brief check.
 
 In Phases 2 and 3, start from supplied anchors and focused searches. Challenge key assumptions against the caller, branch, or configuration most likely to disprove them. Use runtime probes for discovery only when source evidence is inconclusive. Inspect relevant excerpts of large diffs, logs, and test output while retaining evidence for review. Apply the Clarification Gate to conflicts.
 
@@ -76,7 +78,9 @@ Repeat discovery, implementation, and verification for one increment at a time. 
 - **Spec only:** choose the next verifiable outcome whose prerequisites are met from the remaining acceptance criteria and mandatory obligations. Keep coupled behavior together. One increment may cover the entire spec. Do not pre-plan every increment or reassess whether a plan is needed.
 - **Work in progress:** use recorded progress and applicable evidence to locate the next gap. Once found, continue there without auditing later increments first. If only verification, review, or delivery remains, resume that work directly.
 
-**Explore the current increment.** Trace the main call chain yourself and verify affected paths, state changes, error handling, and tests in current code. Reconcile findings with the spec and coverage record. Resolve local design within fixed contracts. Stop exploring once you can implement and verify safely. Identify in-scope rules a shared edit will change together. Obtain each required RED before that edit, even for rules tested separately.
+**Choose the implementer before detailed exploration.** Implement directly for local changes or when you already have the necessary context. Prefer delegation when a distinct outcome has clear acceptance criteria, involves a separate code path or test setup, and can be accepted without repeating most of the investigation. Implement directly if delegation is prohibited or the host cannot support controlled writes and accessible evidence. Give the worker [the implementation role](references/code-implementer.md), the applicable workflow rules, and the evidence return requirements below. Reuse it for closely related increments when useful, preserving step order and verification at each step.
+
+**The chosen implementer owns exploration through local verification.** Trace the main call chain and verify affected paths, state changes, error handling, and tests in current code. Reconcile findings with the spec and coverage record. Resolve local design within fixed contracts. Stop exploring once you can implement and verify safely. Identify in-scope rules a shared edit will change together. Obtain each required RED before that edit, even for rules tested separately.
 
 Before changing user-facing UI, read [`references/ui-delivery.md`](references/ui-delivery.md) and apply it through review. Identify a comparable control on an adjacent screen and record the pattern to reuse. If none exists, record that and check against the project's established UI rules. Do not use neighboring UI to override the approved spec.
 
@@ -99,7 +103,9 @@ Before closing an increment with automated tests, mentally check relevant wrong 
 
 Distinguish patch failures from pre-existing or environment failures and fix in-scope regressions before review. Apply the Clarification Gate when implementation or test evidence invalidates a design assumption or makes faithful implementation infeasible.
 
-**Check completion.** Complete each selected unit’s acceptance, integration, and required regression checks before advancing. Step results alone may leave these obligations open. Reuse valid results across steps, units, and final checks.
+**Accept the increment.** The main agent checks the increment diff, critical contracts, and evidence against the assigned criteria. Require inspectable records or original output excerpts showing commands, cases, results, and the order of required RED and implementation. Resolve gaps before advancing; do not repeat supported investigation or checks.
+
+**Check completion.** The main agent completes each selected unit’s acceptance, integration, and required regression checks before advancing. Step results alone may leave these obligations open. Reuse valid results across steps, units, and final checks.
 
 Before Phase 4, reconcile all selected coverage, including cross-requirement scenarios, migrations, documentation, and required final regression. Close gaps in the relevant increment. Proceed to review when the selected scope is verified and known in-scope regressions are addressed. Reopen checks only for relevant changes, new evidence, or concrete gaps.
 
@@ -116,7 +122,7 @@ For initial review, give each reviewer its assigned perspectives, delivery bound
 Default budget: **one complete initial review, then at most two repair rounds**, regardless of reviewer count.
 
 1. **Adjudicate.** After review results or completed, documented self-review cover every assigned scope and perspective, consolidate duplicates and apply the reference's must-fix criteria. Track findings as must-fix, resolved, deferred, or rejected with brief reasons. An unresolved or unverifiable must-fix still blocks completion; deferring it does not remove that obligation.
-2. **Repair.** Before changing a confirmed batch, preserve the reviewed state sufficiently to reconstruct the repair-only diff, including relevant uncommitted or untracked content. Count a round when repair work begins. Make minimal corrections following the Phase 3 implementation workflow and Evidence Rules, then run focused checks for the correction and its direct regression risks; omit incidental cleanup.
+2. **Repair.** Before changing a confirmed batch, preserve the reviewed state sufficiently to reconstruct the repair-only diff, including relevant uncommitted or untracked content. Count a round when repair work begins. The main agent assigns each repair to the original implementer when practical, otherwise to one replacement or itself. Apply the same write handoff and evidence rules. Reassignment and retries never reset or extend the repair budget. Make minimal corrections following the Phase 3 implementation workflow and Evidence Rules, then run focused checks for the correction and its direct regression risks; omit incidental cleanup.
 3. **Handle failure.** Failed required post-correction checks or unresolved/reappearing must-fix findings end the current repair round. Reassess the cause before using a remaining round; no additional approval is needed solely because a round failed. Do not hide repeated repairs inside one round. Expected TDD RED is not a failed correction; supplementary checks and environment blockers follow the Evidence Rules.
 4. **Verify repairs.** After validation passes, review material repairs using the reference's templates and only affected perspectives. Reuse the original owner or a replacement.
 5. **Keep scope stable.** Adjudicate incidental original blockers separately without resetting the budget. Reopen resolved/deferred findings only with new evidence.
@@ -145,6 +151,6 @@ Complete only when all checks below hold; otherwise report the exact remaining w
 
 After an interruption, resumed session, context reduction, or handoff:
 
-1. **Recover progress and check for changes.** Use available summaries and task records to recover the current scope, confirmed decisions, progress, and next action. Compare the current commit, working tree, and diff with recorded baselines and user changes. Ask if overlapping change ownership cannot be established safely. Re-read only the portions of approved inputs, repository instructions, and files needed to resolve missing, conflicting, or potentially stale information.
+1. **Recover progress and check for changes.** Confirm writer ownership before resuming edits. Use available summaries and task records to recover the current scope, confirmed decisions, progress, and next action. Compare the current commit, working tree, and diff with recorded baselines and user changes. Ask if overlapping change ownership cannot be established safely. Re-read only the portions of approved inputs, repository instructions, and files needed to resolve missing, conflicting, or potentially stale information.
 2. **Preserve evidence.** Reuse evidence under the Evidence Rules. A summary alone cannot prove that an acceptance criterion was met, a test ran, or a review was completed. Preserve finding dispositions and all review and repair rounds already used. Mark missing or contradictory evidence incomplete and never reset the budget. Verify required RED from existing records that show the test case failed for the intended reason before its implementation. If the timing or failure cannot be verified, mark RED unverified. After implementation, replaying the test on an isolated pre-change baseline can confirm that the test detects the defect, but cannot establish that RED was observed before implementation.
 3. **Continue unfinished work.** Recheck only decisions affected by changed inputs and apply the Clarification Gate as needed. Restore missing shared context in Phase 2 or local evidence in the affected Phase 3 increment. Resume interrupted reviews or repairs in Phase 4 with their recorded scope and budget. Repeat only affected review perspectives and missing or stale validation. Resume at the earliest incomplete phase, retaining the environment-retry condition. Do not repeat completed exploration or validation solely because work resumed or context was reduced.
