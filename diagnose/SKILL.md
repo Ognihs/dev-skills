@@ -1,11 +1,16 @@
 ---
 name: diagnose
-description: Diagnose an existing failure, incorrect result, intermittent bug, or performance regression. Use when the user wants to find the cause or fix the problem. Diagnose before editing project files and get explicit user approval before applying a fix.
+description: Diagnose a failure, incorrect result, intermittent bug or performance regression. Establish the cause before proposing a fix. The diagnosis owner must obtain explicit user approval for the repair scope before changes begin.
 ---
 
 # Diagnose and Repair
 
-Drive the problem from symptom to proven or confidence-qualified cause, then apply the smallest corrective change only after the change gate. Skip a step only when the reason and resulting evidence limitation are explicit.
+For a full diagnosis, combine the evidence, identify the cause and state how confident you are. If you skip a diagnostic step, explain why and what remains unverified before drawing conclusions.
+
+For a limited assignment, do not delegate or seek approval. Return open questions with your results.
+
+- **Investigation only.** Follow the Entry Contract. Keep experiments isolated and non-persistent. Report predictions, observations and limitations, then stop before making changes.
+- **Assigned repair only.** Check that the user approved this repair scope under the Change Gate. If approval is unclear, report the gap and stop without editing. Follow Repair and Verify within the approved assignment. Stop and report any need to expand it. Return changes and check results, then stop.
 
 ## Entry Contract
 
@@ -38,7 +43,7 @@ For performance regressions, establish a comparable baseline before using profil
 
 ### 4. Test hypotheses
 
-Maintain a concise evidence ledger:
+Use one evidence ledger. Before each probe, state what you expect to observe if the hypothesis is correct. When permitted and useful, assign independent probes with the same baseline, observation signal and explicit limits. Otherwise run them yourself. Isolate experiments or run them in sequence if one could affect another.
 
 ```text
 Hypothesis | Prediction | Probe | Result | Status
@@ -54,7 +59,7 @@ Call a root cause confirmed only when evidence connects the mechanism to the sym
 
 ## Change Gate
 
-Before making persistent project changes, present:
+Only the diagnosis owner seeks approval. Before persistent changes, present:
 
 - the diagnosis and confidence;
 - the proposed minimal corrective change and expected behavior impact;
@@ -66,11 +71,14 @@ Ask whether to begin modification and wait for explicit approval after presentin
 
 ## Repair and Verify
 
+Work directly by default. Delegate repairs only when permitted and useful. When multiple people or agents are working on the repair, confirm one writer per file before any edits, including tests. If ownership is unclear, pause edits to that file. Isolate conflicting checks or run them in sequence.
 1. Convert the minimised reproduction into a failing regression test at the highest stable public seam that captures the real failure pattern. If no meaningful automated observer is practical, document why and use the strongest deterministic alternative; do not automatically classify this as an architecture defect.
-2. Apply the smallest corrective change that addresses the confirmed cause. Do not mix in cleanup or architectural refactoring.
-3. Run the focused regression check, the original unminimised observation signal, and broader relevant checks supported by the repository.
-4. Return to the change gate if new evidence materially expands the repair scope or risk.
+2. Edit only files within your approved assignment. Apply the smallest change that addresses the confirmed cause. Leave unrelated cleanup and refactoring out.
+3. Use a stable snapshot or wait for changes affecting verification to finish. Run the focused regression check, the original unminimised observation signal, and broader relevant checks supported by the repository.
+4. If new evidence changes the scope or risk, stop affected work. For an assigned repair, report the change. For a full diagnosis, return to the Change Gate.
 5. If a safe fix requires broader changes to responsibilities, dependency direction, module boundaries, or public-contract design beyond the expected corrective behavior, stop and report the architecture evidence instead of refactoring here.
+
+Before returning, stop any processes you started that could still write to the workspace. If you cannot confirm they stopped, report the affected files and block handoff.
 
 ## Cleanup and Report
 

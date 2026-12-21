@@ -5,7 +5,9 @@ description: Use an approved spec and current code to write one ordered, verifia
 
 # Spec to Delivery Plan
 
-Generate one complete plan covering the whole remaining spec. Reduce repository search, omissions, and simultaneous reasoning through verified context, ordered increments, and checks; local implementation design remains with the executor. The plan never changes spec decisions. This skill does not judge whether a plan is needed.
+If asked only for a contribution such as a draft unit or a review, return the requested text, evidence or findings, then stop. Do not delegate, ask the user for decisions or edit the plan file.
+
+For a complete plan, cover all remaining work without reopening approved decisions.
 
 ## Entry Check
 
@@ -55,7 +57,7 @@ Record `Source spec: <path> + <approved content identifier, when practical>` and
 
 - The spec is authoritative. A contradiction found while reviewing this plan is fixed or rewritten within this invocation until the plan is faithful to the spec; stop and return to the spec only when the contradiction exposes a spec-level fixed-design gap.
 - Maintain one complete requirement coverage index, including the scope and repository evidence of already satisfied work. Unit and step mappings define local execution boundaries; keep already satisfied evidence in the index rather than repeating it in a separate section.
-- State only genuine dependencies and name the capability or contract each supplies; earlier position alone is not a dependency. Fixed module-level decisions record necessary coordination, not repeated spec requirements or new spec-level decisions.
+- Provide a safe sequential order. State binding order constraints and real dependencies within and across units, naming what each supplies. Position alone creates no dependency. Leave parallelism and staffing to execution. Fixed module-level decisions record necessary coordination, not repeated spec requirements or new spec-level decisions.
 - Cite every existing path and symbol from verified repository state, never memory.
 - A step may reference its unit's shared anchors. Use test-first automation when meaningful; otherwise identify the strongest practical verification and explain why. Verification commands must use known repository facilities when practical; mark a new verification entry point and the step that will establish it. Completion criteria describe observable results, not actions performed.
 - When later increments depend on a new verification capability, name the step that establishes it, the setup or observation it supplies, and which behaviors need focused runs. Preserve sequences whose history is part of the check. Leave the runner and private test design to the executor unless a shared contract requires otherwise.
@@ -67,9 +69,10 @@ Record `Source spec: <path> + <approved content identifier, when practical>` and
 
 ## Final Review
 
-Review the complete draft before handoff. Use one fresh, read-only reviewer when the plan relies on a material cross-module contract, non-trivial state recovery, migration or cutover, or compatibility behavior. Otherwise, self-review. Give the reviewer the approved spec, repository instructions, current repository baseline (including relevant local changes), and draft. Ask them to trace the acceptance scenarios in source before reading the draft, without the author's reasoning or conclusions. Report only material issues: scenario, source evidence, consequence if executed as planned, and affected step or coverage entry. The planner verifies each finding.
+Review the complete draft before handoff. Use independent review when required by the user, spec or repository, or when the plan relies on a material cross-module contract, non-trivial state recovery, migration, cutover or compatibility behavior. Otherwise self-review.
+For independent review, reuse or assign a read-only reviewer who did not draft the plan. For the first reading, exclude the author’s reasoning. Give the reviewer the approved spec, repository rules and current baseline including local changes. Have them trace acceptance scenarios before reading the draft. Ask for material issues with the scenario, source evidence, consequence and affected step. Forbid further delegation. Verify findings and reuse valid independent checks when rechecking affected work.
 
-If independent review is unavailable, not permitted, or incomplete, perform the same checks for the affected scope and report that scope as self-reviewed, with the reason and any evidence limits. Do not treat unverified material assumptions as established. This review is part of planning, not a separate approval or routing gate.
+Try to complete missing independent checks with a qualified reviewer. If that is unavailable or prohibited, self-review the gaps and disclose the scope, reason and evidence limits. Never assume unverified facts. If the user, spec or repository mandates independent review, report missing coverage and stop before handoff. No separate plan approval is needed.
 
 Before completion check and repair:
 

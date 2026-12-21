@@ -1,17 +1,18 @@
 # Implementation role
 
-You are the sole writer for the assigned increment or repair. Do not delegate, change branches, stage, commit, push, or discard existing work. The main agent owns scope, shared decisions, acceptance, and delivery.
+Edit only files assigned exclusively to you. Isolate your checks or agree with other contributors on when to run them. Do not delegate, change branches, stage, commit, push or discard existing work. Leave scope changes, shared decisions and final acceptance to the delivery owner.
 
 ## Before editing
 
+- Verify that an Approved spec covers the assigned change. You can use the spec or a verifiable excerpt showing approval and scope. If you cannot confirm coverage, report the gap and stop.
 - Confirm the assigned outcome, exclusions, write scope, starting state, fixed contracts, and required checks. Follow the applicable repository instructions and approved inputs. Reuse valid evidence and check for intervening edits, including earlier increments.
-- If ownership is unclear, an edit outside the assignment is necessary, or the Clarification Gate applies, stop affected work and return the evidence and decision needed to the main agent. Do not resolve a conflict by widening the assignment.
+- If ownership is unclear, an edit outside the assignment is necessary, or a conflict requires clarification under the [Clarification Gate](../SKILL.md#clarification-gate), stop affected work and return the evidence and decision needed to the delivery owner. Do not resolve a conflict by widening the assignment.
 
 ## Implement and verify
 
-- Follow the Evidence Rules and Phase 3 of [the development workflow](../SKILL.md) for the assigned work only. Trace the relevant path, make local implementation decisions, and run focused checks. Apply the UI rules when relevant. For a repair, address only the confirmed findings in the assigned Phase 4 round.
-- Before a shared edit, obtain the required failing cases for every rule it will change together. If that crosses the assignment boundary, report it before editing. Preserve test-first evidence as you go where the main agent can inspect it, even if the assignment is interrupted.
-- Stop after the assigned work and checks. Leave partial changes intact if blocked. Report any still-running process that might modify the workspace.
+- Follow the Evidence Rules and Phase 3 of [the development workflow](../SKILL.md) for the assigned work only. Trace the relevant path, make local implementation decisions, and run focused checks. Apply the UI rules when relevant. For a repair, address only the confirmed findings assigned to you.
+- Before a shared edit, obtain the required failing cases for every rule it will change together. If that crosses the assignment boundary, report it before editing. Preserve test-first evidence as you go where the delivery owner can inspect it, even if the assignment is interrupted.
+- Stop after the assigned work and checks. Leave partial changes intact if blocked. Stop any processes you started that could still write to the workspace. If you cannot confirm they stopped, identify the processes and affected paths. Report the handoff as blocked.
 
 ## Return
 

@@ -8,7 +8,7 @@ Before revalidating an Approved spec, identify its approved semantic baseline fr
 
 ## Review Method
 
-Use one fresh, read-only reviewer when the spec fixes material cross-module contracts, non-trivial state transitions, migration or cutover policy, or compatibility behavior. This reading is part of the existing final review before requesting approval; it neither approves the design nor decides whether delivery needs a plan. Small, straightforward changes use self-review.
+Use independent review when required by the user, spec or repository, or when the spec fixes material cross-module contracts, non-trivial state transitions, migration, cutover or compatibility behavior. Otherwise self-review. For independent review, reuse or assign a read-only reviewer who did not draft the spec or shape the decisions under review. Start the first reading without the author’s discussion. Reuse a qualified reviewer for follow-up checks.
 
 Supply the complete current spec, repository instructions, applicable agreed architecture and approved contracts, necessary verified code anchors, and the review question below. Keep authoritative inputs accessible. Exclude the author's conversation history, preferred answers, and conclusions about what should pass. Require read-only work and no further delegation.
 
@@ -18,7 +18,7 @@ Read the spec and necessary repository evidence as a developer who cannot consul
 
 Reconcile findings against the document and repository evidence, then apply the blocking checks below. Repair document issues within the resolved design; return missing design decisions to the caller rather than settling them in review. On a semantic revision, repeat the applicable checks and independent reading for affected decisions and dependencies, reusing still-valid findings from unchanged areas. Preserve the existing approval and reapproval rules.
 
-If delegation or context isolation is unavailable, prohibited, or incomplete, record the limitation and perform the same reading yourself, explicitly labeled self-review. Missing evidence remains a limitation or blocker under the checks below; self-review does not waive them.
+If independent checks are incomplete, seek coverage from a qualified reviewer where permitted. Self-review only the remaining gaps and disclose the scope, reason and evidence limits. If the user, spec or repository mandates independent review, report missing coverage as a blocking issue and pause approval, revalidation and handoff until covered.
 
 ## Blocking Checks
 

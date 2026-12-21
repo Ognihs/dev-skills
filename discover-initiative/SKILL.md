@@ -7,6 +7,8 @@ description: Explore a broad initiative when it is still unclear which questions
 
 Turn uncertainty into requirement-ready knowledge. Maintain the current state in `docs/discovery/<YYYY-MM-DD>-<topic>-discovery.md`; keep it as a compact map, not a research report or session log.
 
+If asked to investigate only part of an initiative, return the evidence, uncertainties and dependencies for that part, then stop. Do not delegate, edit the discovery document, ask the user for decisions or start the handoff.
+
 ## Core Rules
 
 - Facts are the agent's responsibility; product decisions are the user's. Investigate available code, docs, history, data, and tools before asking the user.
@@ -21,7 +23,7 @@ Turn uncertainty into requirement-ready knowledge. Maintain the current state in
 
 1. **Initialize or resume.** If a discovery document exists, read it completely and continue without relying on prior conversation. Otherwise define an outcome-oriented Destination, scan the problem breadth-first, create precise questions for what is visible, leave the rest in Fog, write the document, and proceed to step 2.
 2. **Choose the frontier.** Treat every `Ready` question as the frontier. Prefer the question that unlocks the most dependencies, could most change scope or Destination, or carries the greatest irreversible risk. If no question is ready but Fog remains, investigate the highest-impact fog enough to sharpen it. If a question needs a user decision or unavailable input, advance other questions whose findings will still be useful regardless of the answer. Address the prerequisite before investigating any question whose scope or direction depends on its answer.
-3. **Resolve one question.** Inspect evidence, ask one to three focused questions about the same decision where user intent is required, or run a bounded disposable experiment. Classify the outcome as resolved, waiting, split into sharper questions, superseded, or out of scope.
+3. **Resolve ready questions.** When permitted and useful, distribute independent investigations with their scope, evidence sources and constraints. Otherwise proceed individually. The owner reconciles results and maintains the map. For each question, inspect evidence, ask one to three focused questions about the same decision where user intent is required, or run a bounded disposable experiment. Classify the outcome as resolved, waiting, split into sharper questions, superseded, or out of scope.
 4. **Rewrite the map.** Move a resolved question to one compact result, update dependencies, promote newly precise Fog, remove stale questions, and keep each conclusion in exactly one section.
 5. **Check readiness.** Mark the document `Ready` only when the Destination and scope are stable, initiative-shaping product, compatibility, feasibility, and migration unknowns are resolved or explicitly accepted, bounded changes and their dependencies are clear, and remaining questions are non-blocking and owned by a bounded change. If `Ready`, move to Completion and Handoff. Otherwise, repeat steps 2–5 while there is useful investigation to do. If no useful investigation remains and a user decision or missing input still blocks progress, mark the document `Waiting` and record what is needed and why. When it arrives, update the map and return to step 2.
 
@@ -65,4 +67,4 @@ Turn uncertainty into requirement-ready knowledge. Maintain the current state in
 
 ## Completion and Handoff
 
-When the document is `Ready`, use `clarify-requirements` with the discovery document as its primary input to produce one requirement file. Carry forward resolved intent, relevant evidence, compatibility constraints, and accepted unknowns without reopening settled questions unless the document is insufficient or contradictory. After the user confirms the resulting requirement file, set the discovery document to `Complete`, record its path, and stop.
+When the document is `Ready`, use `clarify-requirements` with the discovery document as its primary input to produce one requirement file. If that skill is unavailable, return the document path and pending handoff. Keep the status `Ready` and stop. Carry forward resolved intent, relevant evidence, compatibility constraints, and accepted unknowns without reopening settled questions unless the document is insufficient or contradictory. After the user confirms the resulting requirement file, set the discovery document to `Complete`, record its path, and stop.

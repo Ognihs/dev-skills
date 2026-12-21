@@ -7,7 +7,9 @@ description: Write or update a technical spec for a settled software design, or 
 
 Write the spec in the user's language unless requested otherwise. Default path is `docs/specs/<YYYY-MM-DD>-<topic>-design.md` when no location is specified.
 
-Treat the resolved design as input. Own document structure, review, and status changes, but do not resolve design decisions or declare an unresolved design ready for approval. Report blocking ambiguity to the caller, or recommend a design workflow when invoked directly.
+If asked only for draft text, evidence or review findings, return that result and stop. This includes a read-only review of the entire spec. Use the applicable [review checks](references/spec-review.md). Do not delegate, edit the file, ask the user for decisions or approval, or start the handoff.
+
+For a request to write, update or formally revalidate the spec, follow the workflow below. Work from settled decisions. Return unresolved design questions to the caller or recommend a design discussion when invoked directly.
 
 ## Rules
 
@@ -65,7 +67,7 @@ Before returning any created, updated, reviewed, or revalidated spec, read [`ref
 
 ## Completion and Handoff
 
-- On `Issues Found`, keep a Draft as `Draft` and report every blocker. For an existing Approved spec without edit authorization, leave the file unchanged, report that it failed revalidation, and block downstream handoff until the user authorizes revision or a superseding Draft is approved. Return unresolved design decisions to the calling design workflow, or recommend one when invoked directly. Do not request approval while a blocker remains.
+- On `Issues Found`, keep a Draft as `Draft` and report every blocker. For an existing Approved spec without edit authorization, leave the file unchanged, report that it failed revalidation, and block downstream handoff until the missing checks pass or a revised or superseding spec is approved. Return unresolved design decisions to the calling design workflow, or recommend one when invoked directly. Do not request approval while a blocker remains.
 - On `Approved Revalidated`, leave the existing Approved spec unchanged and report successful revalidation. Do not request approval again.
 - On `Approval Unverified`, leave the existing Approved spec unchanged, block downstream handoff, and request explicit approval of the reviewed current content. That approval establishes the current-session baseline without requiring a status edit.
 - On `Ready for User Review`, present the reviewed Draft. When invoked directly, request explicit approval and wait; when called by a design workflow, return control so that workflow can conduct the approval conversation.
