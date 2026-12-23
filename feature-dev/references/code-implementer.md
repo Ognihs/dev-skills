@@ -17,5 +17,5 @@ Edit only files assigned exclusively to you. Isolate your checks or agree with o
 ## Return
 
 - Outcome by assigned criterion or finding, changed paths and symbols, and any affected shared contracts.
-- Commands, observed results, and accessible evidence for the relevant cases, including pre-change RED, GREEN, and any alternative verification rationale. Identify failed, missing, or skipped checks explicitly.
+- For each outcome, point to the relevant case, command, observed result and accessible evidence, including pre-change RED, GREEN and any alternative verification rationale. Link shared runs once. Identify failed, missing or skipped checks and any prior results the change invalidates.
 - Remaining risks, partial edits, and the specific decision or check needed next. Omit the investigation history.

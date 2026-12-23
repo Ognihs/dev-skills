@@ -37,12 +37,12 @@ Ask only questions that materially affect faithful delivery. Group related quest
 
 Continue existing assignments that still match the task. Do not duplicate work already in progress. Delegate only when permitted, a contributor is available and you can verify the result without repeating the investigation. Otherwise work directly. Apply Phase 4 in either case.
 
-When assigning work, give each contributor enough context to start without the conversation history.
-- State the goal, boundaries, dependencies and role instructions. Identify which files they may edit. Forbid further delegation.
-- Provide the baseline, relevant evidence and links to approved inputs. Quote the required text if the contributor cannot access those inputs.
-- Specify the checks to run. Ask for results, changed paths, evidence, affected contracts and open questions.
+For large deliveries with independently verifiable units, prefer a fresh implementation context per unit when available. Keep the delivery owner responsible for the full scope, shared decisions, integration, review and acceptance. Reuse the same implementer for related steps and repairs when practical. If isolation is unavailable, carry forward the same decisions and evidence in the current context. Context changes do not alter plan order, ownership or delivery boundaries.
+- Make each assignment self-contained. State the goal, boundaries, dependencies, permitted edits and checks. Forbid further delegation.
+- Give contributors the applicable [exploration](references/code-explorer.md), [implementation](references/code-implementer.md) or [review](references/code-reviewer.md) instructions or a direct link they can read.
+- Supply the baseline, fixed decisions and relevant approved inputs. Point to existing evidence and open risks. Include necessary excerpts if the sources are inaccessible. Ask for results, changed paths, affected contracts, evidence and open questions.
 
-When coordinating a team, handle shared decisions and user questions. Let contributors coordinate local details directly or relay the information for them. Reuse results unless new evidence contradicts them or exposes a gap.
+Handle user questions and coordinate shared decisions. Contributors may settle local details directly or through you. Reuse valid results.
 
 - Record the starting contents of affected files, including untracked files. Give each file one writer at a time. You can assign a whole module to one writer. Follow branch, commit and push permissions even in isolated copies.
 - Integrate changes from separate working copies before combined checks. For review, verification and acceptance, use a stable snapshot or wait for writes affecting the check to finish. Confirm that results still apply after integration.
@@ -118,7 +118,8 @@ Use [the review instructions](references/code-reviewer.md). When permitted and a
 - **Behavioral correctness and risk:** regressions, acceptance edge cases, errors, user-facing interaction and state completeness when UI is in scope, concurrency, security, performance, and compatibility; exclude subjective style, structure, documentation, and process unless they cause a concrete defect, usability regression, or critical risk.
 - **Delivery compliance and integration:** approved scope and requirement coverage, repository rules, architecture and interface contracts, verification evidence, configuration, migrations, documentation, and rollout; exclude general code quality and speculative defects.
 
-Review verified portions early when useful. Supply the assigned scope, perspectives, approved inputs, acceptance and step records, implementation-only diff against its baseline, and verification evidence. Await results and count only actual coverage. After integration, check interactions and cover missing or invalidated scope without repeating valid reviews.
+Review verified portions early when useful. Identify the review task (unit, integrated delivery or repair), perspectives and implementation-only diff against its baseline. Link the relevant acceptance and step records to existing checks, outcomes and gaps. Await results and count only actual coverage.
+After integration, reconcile unit reviews against the full selected scope. Assign each gap or invalidated check once, either to a unit reviewer or as an explicit part of the integrated review. Preserve any required separate reviews, sequencing and full re-reviews.
 For gaps or stale results, resume independent review with the original reviewer or a qualified replacement when feasible. Self-review only the portions that cannot receive independent review and report the scope and reason as `Review: self-review (reason)`. Missing independent coverage blocks delivery when required by the user, spec or repository.
 
 1. Consolidate findings using the review criteria. Record each decision and its reason. Unresolved or unverified blockers prevent delivery even if deferred. Reject unsupported claims and keep optional improvements separate.
