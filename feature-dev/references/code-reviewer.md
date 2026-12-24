@@ -33,7 +33,7 @@ Report only specific, actionable findings supported by sufficient evidence. Unve
 5. Recommended correction.
 6. Affected requirement ID or acceptance criterion when applicable.
 
-As you resolve each material question, retain the conclusion and supporting evidence in the available task context. For a long review, share completed findings and remaining gaps at useful boundaries. Continue with the next uncovered behavior or a concrete unresolved question. Revisit a settled point only when new evidence warrants it.
+For each material question, retain the conclusion, supporting evidence and any remaining gap in the task context. In long reviews, share progress at useful boundaries, including which areas are clear and why. On resumption, use those conclusions to continue with uncovered behavior or unresolved questions. Reopen a settled point only if the evidence changes, proves insufficient or a fresh review is required.
 End with the assigned perspectives, scope actually reviewed and any unfinished work with its reason. State when a completed scope has no findings. Partial coverage cannot establish completion.
 
 ## Follow-up Templates

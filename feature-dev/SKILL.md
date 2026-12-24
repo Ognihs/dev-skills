@@ -53,7 +53,7 @@ Handle user questions and coordinate shared decisions. Contributors may settle l
 
 - Retain actual commands, outcomes, and supporting evidence; never claim an unrun check passed. Reference shared results rather than duplicate them.
 - Checks mandated by the spec or repository, or needed to prove acceptance, are required. Supplementary checks need a result or a reasoned disposition; a blocked required check remains incomplete.
-- Reuse evidence until relevant changes invalidate it. Retry environment-blocked checks only after conditions change, and report their delivery impact.
+- After integration or repairs, check which results still apply to the final state. When checks must share a build, version or environment, verify that the entire set meets that condition. Reuse valid results and rerun invalidated checks or report the gaps. Retry environment-blocked checks only after conditions change, and report their delivery impact.
 
 ## Phase 1: Intake & Baseline
 
@@ -106,7 +106,7 @@ Before closing an increment with automated tests, mentally check relevant wrong 
 
 Distinguish patch failures from pre-existing or environment failures and fix in-scope regressions before accepting the affected work. Apply the Clarification Gate when implementation or test evidence invalidates a design assumption or makes faithful implementation infeasible.
 
-**Accept each increment.** Check the assigned criteria against inspectable evidence of the diff, critical contracts, commands, cases, results and RED timing. Reuse verified findings and investigate gaps or contradictions before depending on the result.
+**Accept each increment.** Check each assigned criterion against the diff, cases, commands, results and RED timing. For delegated work, independently check consequential assumptions against the governing contract or prior behavior. A passing suite can share the implementation’s mistaken assumption. Reuse verified evidence and resolve gaps or contradictions before relying on the result.
 
 **Integrate and verify.** Confirm each selected unit's acceptance, integration and required regression results. Verify the combined state across the selected scope, including interactions, migrations, documentation and final regression. Close integration gaps and recheck affected evidence before completing the final review.
 
@@ -118,7 +118,7 @@ Use [the review instructions](references/code-reviewer.md). When permitted and a
 - **Behavioral correctness and risk:** regressions, acceptance edge cases, errors, user-facing interaction and state completeness when UI is in scope, concurrency, security, performance, and compatibility; exclude subjective style, structure, documentation, and process unless they cause a concrete defect, usability regression, or critical risk.
 - **Delivery compliance and integration:** approved scope and requirement coverage, repository rules, architecture and interface contracts, verification evidence, configuration, migrations, documentation, and rollout; exclude general code quality and speculative defects.
 
-Review verified portions early when useful. Identify the review task (unit, integrated delivery or repair), perspectives and implementation-only diff against its baseline. Link the relevant acceptance and step records to existing checks, outcomes and gaps. Await results and count only actual coverage.
+Review verified portions early when useful. Identify the review task (unit, integrated delivery or repair), perspectives and implementation-only diff against its baseline. Use the existing coverage record to point reviewers from each assigned criterion to the relevant changes, cases, observed results and open risks. Await results and count only actual coverage.
 After integration, reconcile unit reviews against the full selected scope. Assign each gap or invalidated check once, either to a unit reviewer or as an explicit part of the integrated review. Preserve any required separate reviews, sequencing and full re-reviews.
 For gaps or stale results, resume independent review with the original reviewer or a qualified replacement when feasible. Self-review only the portions that cannot receive independent review and report the scope and reason as `Review: self-review (reason)`. Missing independent coverage blocks delivery when required by the user, spec or repository.
 

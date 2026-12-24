@@ -11,6 +11,7 @@ Edit only files assigned exclusively to you. Isolate your checks or agree with o
 ## Implement and verify
 
 - Follow the Evidence Rules and Phase 3 of [the development workflow](../SKILL.md) for the assigned work only. Trace the relevant path, make local implementation decisions, and run focused checks. Apply the UI rules when relevant. For a repair, address only the confirmed findings assigned to you.
+- Choose cases that could disprove key assumptions, especially where rules interact. Derive expected behavior from the governing contract or verified prior behavior. For example, when extending a schema, check whether a formerly ignored field can change the meaning of valid data during migration.
 - Before a shared edit, obtain the required failing cases for every rule it will change together. If that crosses the assignment boundary, report it before editing. Preserve test-first evidence as you go where the delivery owner can inspect it, even if the assignment is interrupted.
 - Stop after the assigned work and checks. Leave partial changes intact if blocked. Stop any processes you started that could still write to the workspace. If you cannot confirm they stopped, identify the processes and affected paths. Report the handoff as blocked.
 
