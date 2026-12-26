@@ -12,7 +12,7 @@ Turn an idea, product context, or existing requirement document into agreed beha
 - Accept spoken or written ideas, product notes, PRDs, and requirement drafts without requiring a minimum level of detail or a particular source.
 - Determine who has the problem, the desired outcome, target behavior, scope, non-goals, important constraints, and observable acceptance criteria.
 - Record existing interfaces or data formats when they impose compatibility requirements. Do not design new APIs, schemas, architecture, module boundaries, UI component layouts, implementation order, or delivery slices.
-- Treat current code as evidence of existing behavior, not authority over intended behavior. A requirement document is design input; an approved implementation spec remains authoritative.
+- Treat current code as evidence of existing behavior, not authority over intended behavior. A requirement document is design input; the approved implementation spec governs the feature's scope and behavior.
 
 ## Workflow
 

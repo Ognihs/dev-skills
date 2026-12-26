@@ -1,10 +1,10 @@
 # User-Facing UI Delivery
 
-Apply these rules whenever the selected delivery scope adds or modifies user-facing UI. They complement — and never replace — the approved spec, `Agreed` architecture rules, and automated TDD.
+Apply these rules whenever the selected delivery scope adds or modifies user-facing UI. They complement — and never replace — the approved spec, confirmed architecture rules, and automated TDD.
 
 ## Authority and Escalation
 
-- Treat the approved spec's UI contract, `Agreed` UI baseline decisions in the project architecture document (normally `docs/architecture.md`), and compatible patterns on adjacent screens as binding constraints; treat `Proposed` or `Reconstructed` architecture notes only as context.
+- Treat the approved spec's UI contract, confirmed UI baseline decisions in the project architecture document (normally `docs/architecture.md`), and compatible patterns on adjacent screens as binding constraints; treat unconfirmed architecture notes only as context.
 - Never silently invent or alter route or shell placement, container shape (page versus drawer versus modal), primary action hierarchy, URL versus local state ownership, or destructive-action safeguards. Route missing or conflicting UX contracts through the Clarification Gate before coding.
 
 ## Consistency and Component Reuse

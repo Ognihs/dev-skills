@@ -4,7 +4,7 @@ Apply these rules whenever a change adds or modifies a user-facing interface. De
 
 ## 1. Align With the Project UI Baseline First
 
-- Inspect the project architecture document if present (normally `docs/architecture.md`), shared UI primitives, spacing and color tokens, routing/shell structure, and two or three adjacent existing screens before proposing layout or interaction. Honor `Agreed` UI baseline rules unless the user approves an explicit spec override; treat `Proposed` or `Reconstructed` notes as context to confirm before relying on them.
+- Inspect the project architecture document if present (normally `docs/architecture.md`), shared UI primitives, spacing and color tokens, routing/shell structure, and two or three adjacent existing screens before proposing layout or interaction. Honor confirmed UI baseline rules. If one must change, obtain explicit agreement and update the architecture document before or with spec approval; treat unconfirmed notes as context to confirm before relying on them.
 - Reuse established shell placement, component primitives, form validation, feedback surfaces (inline, banner, or toast), and terminology by default. Propose a new pattern only when existing ones fail the requirement, and confirm that divergence explicitly.
 - Choose the host container deliberately:
   - **Dedicated route/page:** multi-step flows, dense tables or forms, or views users bookmark, share, or refresh.

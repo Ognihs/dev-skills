@@ -23,7 +23,7 @@ Optional preparation: study-change and/or requirement intake
   -> sync-arch, when docs/architecture.md needs creation or reconciliation with code
 ```
 
-All planned feature work requires an approved spec before `feature-dev`. `design-arch` records project-wide architecture in `docs/architecture.md`; detailed changes use `brainstorming` and `to-spec`, or `to-spec` directly when the design is resolved. After approval, the Delivery Readiness Gate inside `to-spec` — the only proactive routing decision — judges from a fresh implementation agent's view whether the spec can be developed directly or benefits from a delivery plan; invoking `feature-dev` with an approved spec delivers directly without re-gating plan necessity. `sync-arch` creates or reconciles `docs/architecture.md` against implementation. An approved spec takes precedence over `docs/architecture.md` within its scope; elsewhere only confirmed `Agreed` architecture decisions constrain design and development. Change study, requirement intake, architecture design, and delivery planning are optional.
+All planned feature work requires an approved spec before `feature-dev`. `design-arch` records project-wide architecture in `docs/architecture.md`; detailed changes use `brainstorming` and `to-spec`, or `to-spec` directly when the design is resolved. After approval, the Delivery Readiness Gate inside `to-spec` — the only proactive routing decision — judges from a fresh implementation agent's view whether the spec can be developed directly or benefits from a delivery plan; invoking `feature-dev` with an approved spec delivers directly without re-gating plan necessity. `sync-arch` creates or reconciles `docs/architecture.md` against implementation. Change study, requirement intake, architecture design, and delivery planning are optional.
 
 | Situation | Skill | Result |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ All planned feature work requires an approved spec before `feature-dev`. `design
 
 ## Working Principles
 
-- Confirmed `Agreed` architecture decisions and approved specs guide intended structure and behavior. `Proposed` and `Reconstructed` architecture is context until its decisions are confirmed. Where an agreed architecture and approved spec conflict, the spec takes precedence within its scope. Current code is evidence of implementation; an unexplained code difference does not change an agreed architecture decision.
+- The approved spec governs the feature; confirmed decisions in the project architecture document govern architecture. Without an architecture document, use the approved spec for scoped architecture decisions. Unconfirmed proposals and code observations are context, not confirmed decisions.
 - Check available evidence before asking the user. When effort could affect a choice, explain what adds work and check assumptions that could change the recommendation. Product and material design decisions remain with the user.
 - Design and architecture reviews walk through representative changes from the obvious entry point and nearest example to expose easily missed edits, without adding speculative abstractions.
 - A local change can use a short spec with the change, its boundary, and numbered, verifiable requirements. The same approval rules apply. Straightforward specs use self-review; high-risk specs receive an independent reading.
@@ -69,18 +69,18 @@ When adopting the complete workflow, add equivalent rules to the project's agent
 
 - Ask for approval before creating a Git branch. Do not commit, push, or overwrite existing user changes without explicit permission.
 - Store requirement documents in `docs/requirements/`, implementation design specs in `docs/specs/`, and the single project architecture document in `docs/architecture.md`.
-- Treat approved specs as authoritative for intended behavior and fixed decisions within their scope. Respect the agreed project architecture elsewhere; an approved spec takes precedence over a conflicting architecture statement. Code establishes implemented behavior, and code/architecture differences must be recorded rather than silently adopted as design decisions.
-- Changing an agreed architectural decision requires an approved spec or renewed user agreement. Updating code evidence and implementation status in the same architecture document does not by itself change that decision.
+- The approved spec governs the feature's scope and intended behavior. Confirmed decisions in the architecture document govern architecture. Only when no architecture document exists does the approved spec govern architecture within its scope.
+- If a feature needs an architecture change, explain the conflict during design, obtain explicit user agreement on the change, and update the same architecture document before or together with spec approval. Approval of the feature alone does not change the architecture.
 - Any semantic modification to an approved implementation spec returns it to Draft and requires final review and renewed approval. Before implementation starts, update the original only when the user authorized editing that spec. Once implementation has started, preserve the original as a historical baseline unless the user explicitly requests modifying that spec; a request to change implemented behavior is not that permission. Otherwise capture the change in a new Draft spec that supersedes it.
 - Commit `docs/specs/`, `docs/requirements/` and `docs/architecture.md` with the code. Ignore other content under `docs/` unless project instructions say otherwise.
 - Do not make a design document reference or depend on files ignored by Git.
-- When an approved spec and the architecture document conflict, follow the spec within its scope and reconcile the architecture document. For current implementation, verify claims against checked-out code and configuration rather than document dates.
+- Use current code and configuration to verify implementation. Record drift from agreed decisions; neither code nor a document's date establishes a change of intent.
 - After completing changes, update `README.md` only if it already exists and verified project facts or navigation paths (such as commands, configuration, architecture boundaries, or primary entry points) have materially changed. Update only the directly affected statements, do not create a new `README.md` if one does not exist, and do not rewrite unrelated content.
 
 ### Architecture
 
-- Unless an approved design states otherwise, organize application code by business capability. Add technical layers only when they separate real responsibilities; avoid ceremonial structure.
-- Keep rules, data, and tests that protect the same business rules and change for the same reason in one module. Expose a narrow public contract so callers do not have to repeat internal decisions or coordinate internal steps. Keep internals private and do not directly access data owned by another module.
+- Unless the governing architecture states otherwise, organize application code by business capability. Add technical layers only when they separate real responsibilities; avoid ceremonial structure.
+- Keep rules, data, and tests that protect the same business rules and change for the same reason in one module. Expose a narrow public contract so callers do not have to repeat internal decisions or coordinate internal steps. Keep internals private and do not directly access data owned by another module. After moving a responsibility, verify the affected behavior from an actual caller. If event order changes the result, cover the relevant orders.
 - Keep module dependencies acyclic and directed toward stable business policy. Keep business code independent of UI, transport, persistence, frameworks, and vendor SDKs.
 - Express important business rules explicitly in named code, types, constraints, and tests. Validate external data and isolate side effects at system boundaries.
 - Treat large hand-written source and test files as a review signal, not a line limit. Look for unrelated responsibilities that are hard to find, change, or test. Split by ownership or reason to change, not to reduce line count. Preserve meaningful test coverage. Review generated files through their source or generator.
@@ -91,9 +91,9 @@ When adopting the complete workflow, add equivalent rules to the project's agent
 ### Development
 
 - Add appropriate docstrings and comments to generated code. Keep comments useful for long-term maintenance; do not include requirement IDs or similar delivery metadata.
-- Unless the user states otherwise, assume the project serves at most a few hundred users. Avoid overengineering and accept non-critical information-security, concurrency, and edge-case risks when addressing them would add disproportionate complexity.
+- Unless the user or project says otherwise, size capacity for a few hundred users. Defer a minor risk only when the cost of addressing it is clearly disproportionate. Small scale does not excuse permission bypass, data leaks or corruption, or losing or duplicating accepted work.
 - Prefer the clearest, simplest solution that correctly satisfies the current requirement. Reuse existing code and language or framework capabilities before adding abstractions, dependencies, files, or configuration.
-- Do not design for hypothetical future requirements or perform unrelated refactoring. Add complexity only when the current problem requires it.
+- Avoid speculative design and unrelated refactors. When the change would split a rule or state updates across modules, prefer its existing owner. A local refactor needed to preserve agreed boundaries is in scope; changing a confirmed boundary requires explicit user agreement.
 - Verify factual assumptions that could change the work. Use current code, configuration, or reproducible checks. State what you could not verify instead of treating it as fact.
 - Remove only temporary files and resources created for the current task that are no longer needed. Keep user files, needed build outputs and caches, and acceptance evidence, including records of tests that failed as expected before the fix.
 ```

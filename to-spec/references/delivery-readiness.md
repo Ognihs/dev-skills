@@ -2,7 +2,7 @@
 
 Run after a spec reaches `Approved`. Judge from the position of a fresh implementation agent with no prior conversation context: can that agent deliver this spec reliably from the document and the repository alone, or should delivery first be structured into units and steps? Tighten the standard when the user wants staged delivery, smaller-model execution, or stronger handoff robustness.
 
-The hierarchy of authority stays fixed: within its scope the approved spec is the highest authority for intended behavior and fixed design; confirmed `Agreed` architecture decisions still constrain everything outside that scope; any plan produced downstream is a local execution guide.
+The approved spec governs feature scope and behavior. Confirmed decisions in the architecture document govern architecture; only when that document is absent does the approved spec govern scoped architecture. An unresolved conflict is a design gap, not a planning decision. A downstream plan guides execution.
 
 ## Evidence Lenses
 

@@ -11,11 +11,11 @@ For a complete plan, cover all remaining work without reopening approved decisio
 
 ## Entry Check
 
-Require an approved spec with requirement IDs, repository instructions, and access to current code. Read the complete spec and repository instructions. Inspect current code, tests, and configuration along the paths relevant to the following checks.
+Require an approved spec with requirement IDs, repository instructions, and access to current code. Read the complete spec, repository instructions and applicable decisions in the project architecture document, if present. Inspect current code, tests, and configuration along the paths relevant to the following checks.
 
 1. Verify the spec is `Approved`; a Draft spec has no plan, report it instead.
 2. Inspect the repository for work already delivered; plan only what remains.
-3. Stop and report when the spec contains a spec-level ambiguity or missing fixed decision, or when completing the delivery design would require adding or changing a spec-level decision.
+3. Stop and report when the spec conflicts with confirmed architecture, contains a spec-level ambiguity or missing fixed decision, or when completing the delivery design would require adding or changing a spec-level decision.
 4. When a path or symbol the spec cites is missing, investigate first: renames, moves, and equivalent replacements are verified and used as current anchors; stop only when a substantive assumption the spec makes about the current implementation has actually failed.
 5. When a change location, reuse choice, or dependency relies on existing behavior, trace the target scenario from its entry point through the code or configuration that selects that behavior. Before changing a shared component, check which other consumers the change would affect. For example, a validator can still exist after the target entry point has switched to another one.
 6. If the spec requires a connection that the current flow lacks, assign the work to establish it to a step. When the spec fixes only the behavior, leave local reuse choices to the executor unless another step or module needs a specific contract.
@@ -55,7 +55,7 @@ Record `Source spec: <path> + <approved content identifier, when practical>` and
 
 ## Rules
 
-- The spec is authoritative. A contradiction found while reviewing this plan is fixed or rewritten within this invocation until the plan is faithful to the spec; stop and return to the spec only when the contradiction exposes a spec-level fixed-design gap.
+- Follow the approved spec for feature scope and behavior, and the confirmed architecture for structure. If no architecture document exists, use the approved spec's scoped architecture decisions. A contradiction found while reviewing this plan is fixed or rewritten within this invocation until the plan is faithful to the spec; stop and return to the spec when resolving the contradiction requires a design decision or changing confirmed architecture.
 - Maintain one complete requirement coverage index, including the scope and repository evidence of already satisfied work. Unit and step mappings define local execution boundaries; keep already satisfied evidence in the index rather than repeating it in a separate section.
 - Provide a safe sequential order. State binding order constraints and real dependencies within and across units, naming what each supplies. Position alone creates no dependency. Leave parallelism and staffing to execution. Fixed module-level decisions record necessary coordination, not repeated spec requirements or new spec-level decisions.
 - Cite every existing path and symbol from verified repository state, never memory.
@@ -70,7 +70,7 @@ Record `Source spec: <path> + <approved content identifier, when practical>` and
 ## Final Review
 
 Review the complete draft before handoff. Use independent review when required by the user, spec or repository, or when the plan relies on a material cross-module contract, non-trivial state recovery, migration, cutover or compatibility behavior. Otherwise self-review.
-For independent review, reuse or assign a read-only reviewer who did not draft the plan. For the first reading, exclude the author’s reasoning. Give the reviewer the approved spec, repository rules and current baseline including local changes. Have them trace acceptance scenarios before reading the draft. Ask for material issues with the scenario, source evidence, consequence and affected step. Forbid further delegation. Verify findings and reuse valid independent checks when rechecking affected work.
+For independent review, reuse or assign a read-only reviewer who did not draft the plan. For the first reading, exclude the author’s reasoning. Give the reviewer the approved spec, applicable confirmed architecture, repository rules and current baseline including local changes. Have them trace acceptance scenarios before reading the draft. Ask for material issues with the scenario, source evidence, consequence and affected step. Forbid further delegation. Verify findings and reuse valid independent checks when rechecking affected work.
 
 Try to complete missing independent checks with a qualified reviewer. If that is unavailable or prohibited, self-review the gaps and disclose the scope, reason and evidence limits. Never assume unverified facts. If the user, spec or repository mandates independent review, report missing coverage and stop before handoff. No separate plan approval is needed.
 
@@ -81,7 +81,7 @@ Before completion check and repair:
 - [ ] Step boundaries reduce simultaneous reasoning where practical, with clear prerequisite contracts; coupled invariants remain intact. A fresh executor can locate and verify the increment without rediscovering its coordination, while still owning local implementation design.
 - [ ] Re-derive consequential paths from the approved acceptance scenarios and current repository, not just the draft's anchors. Check the caller, branch, configuration, or existing consumer most likely to invalidate each material assumption, including work marked already satisfied. For each missing connection the spec requires, identify the step that establishes it before use and the check that would fail if it were absent. Mark new artifacts and verification entry points. Repair the draft and recheck affected steps and their dependents before handoff.
 - [ ] Verification proves critical connections and the selected stable states, with remaining overall delivery checks assigned to the final unit.
-- [ ] The plan contradicts nothing in the spec, adds no spec-level decisions, and repeats no design rationale; a fresh executor can use it without discussion history.
+- [ ] The plan contradicts neither the spec nor confirmed architecture, adds no spec-level decisions, and repeats no design rationale; a fresh executor can use it without discussion history.
 
 ## Output
 
