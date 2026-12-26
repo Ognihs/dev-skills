@@ -1,6 +1,6 @@
 ---
 name: sync-arch
-description: Create or update the project's one concise architecture document against existing code and approved design decisions. Use to document an undocumented codebase or reconcile architecture documentation after implementation changes. Do not design a new system, write a feature spec, or propose refactors.
+description: Create or update the project's one concise architecture document against existing code and approved design decisions. Use to document an existing codebase, reconcile implementation changes, or restore clarity and coherence after edits. Do not design a new system, write a feature spec, or propose refactors.
 ---
 
 # Sync Project Architecture
@@ -9,14 +9,22 @@ Maintain the same architecture document used for project-level design. Default t
 
 ## Input and Workflow
 
-Accept a repository, an optional architecture document, and an optional changed area. Create the document if missing; otherwise make a targeted update. State sampled scope when the repository is too large for full inspection.
+Accept a repository, an optional architecture document, and an optional changed area. Create the document if missing. Use the changed area to focus investigation and state the sampled scope when inspection is partial. Review the whole document for clarity even when no facts have changed.
 
 1. Read repository instructions, working-tree status, the architecture document, relevant approved specs, and related decision records. Preserve unrelated user edits.
 2. Inspect the entry points, dependency wiring, core modules, UI shell and shared interaction conventions when user-facing surfaces exist, data stores, external integrations, deployment configuration, and tests needed for the requested scope. Trace one or two representative flows to a side effect; a file tree alone is insufficient.
 3. Map responsibilities, data ownership, dependencies, runtime boundaries, shared UI baseline rules when applicable, and other important rules to concrete repository paths and symbols or configuration keys; record cross-screen component or interaction drift under `Implementation and Gaps` rather than normalizing it as architecture. Separate observed facts, inference, and unknowns. Tests demonstrate asserted behavior, not every runtime guarantee.
 4. The architecture document governs confirmed architectural decisions. Only if it is absent do approved specs govern scoped architecture. Approved specs govern feature scope and behavior. Report unresolved conflicts; do not choose between conflicting specs without a clear supersession. If code diverges from confirmed architecture, preserve the decision and record the discrepancy under `Implementation and Gaps`.
-5. Record an architectural change in the same document only with explicit user agreement on that decision. For feature-driven changes, update it before or with spec approval; mark pending work as planned. Otherwise update only implementation facts invalidated by the checked-out code. A changed file alone does not invalidate a decision.
-6. Verify material claims, paths, links, diagrams, and the final diff or complete new file. Report the inspected scope, edits, conflicts, and uncertainties. Do not edit an approved spec as part of documentation sync.
+5. Record an architectural change in the same document only with explicit user agreement on that decision. For feature-driven changes, update it before or with spec approval; mark pending work as planned. Ground new or revised implementation claims in verified evidence. A changed file alone does not invalidate a decision. Do not edit an approved spec as part of documentation sync.
+6. Integrate findings into the document and review the complete result using the criteria below.
+
+## Editorial Scope
+
+Choose the extent of rewriting independently of the size of the implementation change. Keep a local edit when it reads naturally in context. Reorganize sections or rewrite the whole document when needed, preserving user intent, confirmed decisions, rationale, constraints, and unresolved questions.
+
+- Organize around the system's boundaries, responsibilities, ownership, and flows. Give each rule a clear home so readers can understand it without piecing together successive feature updates.
+- Reconcile related passages wherever they appear. For example, once a migration is verified complete, describe the resulting responsibilities in place and retire obsolete plans. Keep any remaining gaps explicit.
+- Match detail to architectural significance. Retain feature mechanics, verification steps, or historical context only where they explain a lasting decision, constraint, or current gap.
 
 ## Document Shape
 
@@ -26,4 +34,8 @@ For a codebase without a prior architecture document, set `Architecture state: R
 
 ## Completion
 
-Return the document path, inspected evidence, material changes, and unresolved code/design mismatches. Keep one concise document; do not create a separate current-state architecture file or an architecture spec.
+Read the final document from start to finish as a newcomer who knows none of the delivery history. Would a maintainer writing from scratch with today's evidence and confirmed decisions choose this structure and level of detail? Resolve repetition, contradictions in the prose, stale status labels, and abrupt shifts in detail. Keep genuine conflicts visible.
+
+Check the diff for lost meaning or unsupported changes. Verify material claims, paths, links, and diagrams. Correct issues and recheck the affected content before delivery.
+
+Return the document path, inspected evidence, material changes, unresolved code/design mismatches, and uncertainties. Keep one concise document; do not create a separate current-state architecture file or an architecture spec.
