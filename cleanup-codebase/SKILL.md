@@ -10,7 +10,7 @@ Use the requested repository, area or change range and kind of cleanup. Audit re
 ## Assess the requested material
 
 - **Code and files.** Trace behavior across files and callers, including indirect entry points such as configuration, discovery and external consumers. Compare keeping, merging, simplifying and removing. Similar names or a missing direct reference alone cannot establish redundancy.
-- **Unused code.** Establish a baseline with available compiler or static analysis diagnostics. Compare scoped findings after changes and account for remaining signals. When tooling is unavailable, inspect references and callers directly and state the limits.
+- **Unused code.** For a suspected unused binding, check its consumers and the effects of evaluating its initializer separately. Preserve required checks and sequencing. Establish a baseline with available compiler or static analysis diagnostics. Compare scoped findings after changes and account for remaining signals. When tooling is unavailable, inspect references and callers directly and state the limits.
 - **Tests.** Compare whole test entry points as well as assertions. Identify which failures each can detect and where unique checks would survive consolidation. Weigh isolation, prerequisites, independent execution, cost and diagnostic precision. Shared setup can be useful even when separate runners still earn their place.
 - **Generated material.** Check active consumers, retention obligations, unresolved failures, reproducibility and recovery value. A newer success alone does not supersede a failure record. Distinguish disposable outputs from user files, inputs, comparison baselines and expensive caches. Keep items whose purpose or ownership remains unclear.
 
