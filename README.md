@@ -44,6 +44,7 @@ All planned feature work requires an approved spec before `feature-dev`. `design
 | Stress-test a plan against repository evidence and capture decisions, conflicts, and open questions | `grill-me-with-doc` |
 | Answer a bounded design question with a disposable logic or UI prototype; production integration is separate | `prototype` |
 | Audit architectural friction and rank evidence-backed improvement candidates | `improve-codebase-architecture` |
+| Audit or clean redundant code, tests, files and generated artifacts while preserving behavior and unique coverage | `cleanup-codebase` |
 | Create or reconcile the project's architecture document against implemented code | `sync-arch` |
 | Create, update, or audit a current, evidence-backed repository map for humans and AI agents, with verified first-use and task-navigation paths | `maintain-readme` |
 | Explicitly requested durable HTML report, architecture explainer, showcase, static information dashboard, or slide deck | `create-html-artifact` (manual invocation only; deliberate visual direction and normally frozen diagrams) |
@@ -95,7 +96,7 @@ When adopting the complete workflow, add equivalent rules to the project's agent
 - Prefer the clearest, simplest solution that correctly satisfies the current requirement. Reuse existing code and language or framework capabilities before adding abstractions, dependencies, files, or configuration.
 - Avoid speculative design and unrelated refactors. When the change would split a rule or state updates across modules, prefer its existing owner. A local refactor needed to preserve agreed boundaries is in scope; changing a confirmed boundary requires explicit user agreement.
 - Verify factual assumptions that could change the work. Use current code, configuration, or reproducible checks. State what you could not verify instead of treating it as fact.
-- Remove only temporary files and resources created for the current task that are no longer needed. Keep user files, needed build outputs and caches, and acceptance evidence, including records of tests that failed as expected before the fix.
+- After a task, remove only its unneeded temporary files and resources. Keep acceptance evidence through delivery and review, including expected failures before a fix. During requested cleanup, remove historical evidence only when its purpose is complete and no retention requirement, unresolved issue, comparison or other active use remains. Preserve user files, needed builds and useful caches.
 ```
 
 See [AGENTS.md](AGENTS.md) for the repository's workflow-maintenance rules.
